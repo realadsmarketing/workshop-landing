@@ -1,6 +1,6 @@
 # Progreso del proyecto
 
-**Fase actual:** Fase 1 — Hero y reserva (lista, faltan datos tuyos marcados "POR DEFINIR")
+**Fase actual:** Fase 1 cerrada ✅ (Hero con datos reales y diseño moderno) — siguiente: Fase 2
 
 ## Hecho
 ### Fase 0
@@ -18,9 +18,16 @@
 - Enlace wa.me seguro (`src/lib/whatsapp.ts`): valida teléfono, limpia caracteres raros, codifica el texto.
 - Probado: sin scroll en iPhone SE, iPhone 13, Galaxy S8 y escritorio; sin errores en consola; ventana accesible (Esc cierra, foco vuelve al botón).
 
+### Fase 1 (segunda vuelta: datos reales y diseño moderno)
+- Datos reales: 15 y 16 de dic, 5:00–7:00 pm (Venezuela), en vivo por Zoom, $27 tachado → $9,99 "Solo por hoy", 50% = $5.
+- Pagos: Pago Móvil Mercantil (0105) 0414-786-7379 V-26.706.369 (Bs. a tasa BCV del euro), Binance y Zinli (belloanam26@gmail.com). Botón Copiar copia sin guiones.
+- Fotos del equipo en `public/fotos/` (WebP livianas). Hero usa `equipo-sonriendo.webp`; las otras dos quedan para la Fase 2.
+- Estilo moderno: fondo azul oscuro con luces de color en movimiento y rejilla, tarjetas de vidrio (glassmorphism), título con degradado animado, destello en el botón principal, foto que se inclina con el mouse, etiquetas flotantes, cuenta regresiva hasta el 15/12 5:00 pm.
+- Encabezado fijo de vidrio con logo blanco.
+- Probado: sin scroll en iPhone SE / iPhone 13 / Galaxy S8 / escritorio; sin errores; respeta "reducir movimiento".
+
 ## Falta
-- Completar datos "POR DEFINIR" (ver abajo).
-- Fase 2: agenda, beneficios, FAQ, CTA final y footer.
+- Fase 2: quiénes son (fotos + nombres), agenda, beneficios, FAQ, CTA final y footer.
 
 ## Decisiones tomadas
 - Next.js 16 (no 15) porque la 15 traía una dependencia con un aviso de seguridad.
@@ -41,9 +48,7 @@
 - [x] Logo real.
 - [x] Número de WhatsApp: 584147867379.
 - [x] Fechas: 15 y 16 de diciembre, 2 horas cada día, hora de Venezuela.
-- [ ] Hora de inicio.
-- [ ] Precio total (USD) y fecha límite para pagar el otro 50%.
-- [ ] Datos de pago (Pago Móvil, Zelle, Binance u otros).
-- [ ] Modalidad: ¿online (Zoom/Meet) o presencial (dónde)?
-- [ ] Confirmar nombre corto "Cierra el año vendiendo más" y textos del Hero.
-- [ ] Fotos (tuyas / del ponente / de eventos) — Fase 2.
+- [x] Hora, precio, datos de pago, modalidad (Zoom), título aprobado, fotos.
+- [ ] Confirmar fecha límite del otro 50% (supuesto: antes del inicio, 15 de dic).
+- [ ] Nombres y una línea de presentación de cada persona de las fotos — Fase 2.
+- [ ] Textos de agenda, beneficios y FAQ (o aprobar los que proponga) — Fase 2.

@@ -11,13 +11,15 @@ export type Opcion = "completo" | "mitad";
 export type OpcionReserva = {
   titulo: string;
   monto: string;
+  montoAntes?: string;
   nota?: string;
   whatsappHref: string;
 };
 
 export type MetodoPago = {
   nombre: string;
-  datos: { etiqueta: string; valor: string }[];
+  nota?: string;
+  datos: { etiqueta: string; valor: string; copiar?: string }[];
 };
 
 type Ctx = { abrir: (o: Opcion) => void };
@@ -29,10 +31,12 @@ const ReservaCtx = createContext<Ctx | null>(null);
 export function ReservaProvider({
   opciones,
   metodos,
+  notaBolivares,
   children,
 }: {
   opciones: Record<Opcion, OpcionReserva>;
   metodos: MetodoPago[];
+  notaBolivares?: string;
   children: React.ReactNode;
 }) {
   const [opcion, setOpcion] = useState<Opcion>("completo");
@@ -75,9 +79,7 @@ export function ReservaProvider({
           {/* Encabezado */}
           <div className="flex items-start justify-between gap-4 border-b border-navy/10 px-5 pt-5 pb-4 sm:px-6">
             <div>
-              <p className="text-xs font-semibold tracking-wider text-red-strong uppercase">
-                Reserva tu cupo
-              </p>
+              <p className="text-xs font-semibold tracking-wider text-red-strong uppercase">Reserva tu cupo</p>
               <h2 id="reserva-titulo" className="font-display text-xl font-extrabold text-navy">
                 {actual.titulo}
               </h2>
@@ -111,10 +113,20 @@ export function ReservaProvider({
               ))}
             </div>
 
-            <div className="mb-6 rounded-2xl bg-navy px-5 py-4 text-white">
-              <p className="text-sm text-white/80">Monto a pagar</p>
-              <p className="font-display text-3xl font-extrabold">{actual.monto}</p>
-              {actual.nota && <p className="mt-1 text-sm text-white/80">{actual.nota}</p>}
+            <div className="relative mb-6 overflow-hidden rounded-2xl bg-navy px-5 py-4 text-white">
+              <div aria-hidden="true" className="absolute -top-10 -right-10 size-32 rounded-full bg-red/40 blur-2xl" />
+              <p className="relative text-sm text-white/80">Monto a pagar</p>
+              <p className="relative flex items-baseline gap-3">
+                <span className="font-display text-3xl font-extrabold">{actual.monto}</span>
+                {actual.montoAntes && (
+                  <span className="text-lg text-white/60 line-through">
+                    <span className="sr-only">Antes </span>
+                    {actual.montoAntes}
+                  </span>
+                )}
+              </p>
+              {actual.nota && <p className="relative mt-1 text-sm text-white/80">{actual.nota}</p>}
+              {notaBolivares && <p className="relative mt-2 text-xs text-white/70">{notaBolivares}</p>}
             </div>
 
             <ol className="space-y-6">
@@ -122,17 +134,18 @@ export function ReservaProvider({
                 <div className="mt-3 space-y-3">
                   {metodos.map((m) => (
                     <div key={m.nombre} className="rounded-xl border border-navy/10 bg-white">
-                      <p className="border-b border-navy/10 px-4 py-2 text-sm font-bold text-navy">
-                        {m.nombre}
-                      </p>
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 border-b border-navy/10 px-4 py-2">
+                        <p className="text-sm font-bold text-navy">{m.nombre}</p>
+                        {m.nota && <p className="text-xs text-navy/70">{m.nota}</p>}
+                      </div>
                       <dl className="divide-y divide-navy/5">
                         {m.datos.map((d) => (
                           <div key={d.etiqueta} className="flex items-center justify-between gap-3 py-1 pr-1 pl-4">
                             <div className="min-w-0">
-                              <dt className="text-xs text-navy/60">{d.etiqueta}</dt>
+                              <dt className="text-xs text-navy/70">{d.etiqueta}</dt>
                               <dd className="truncate font-medium text-navy">{d.valor}</dd>
                             </div>
-                            <BotonCopiar valor={d.valor} etiqueta={`${m.nombre}: ${d.etiqueta}`} />
+                            <BotonCopiar valor={d.copiar ?? d.valor} etiqueta={`${m.nombre}: ${d.etiqueta}`} />
                           </div>
                         ))}
                       </dl>
@@ -151,12 +164,7 @@ export function ReservaProvider({
 
           {/* Botón final fijo abajo */}
           <div className="border-t border-navy/10 px-5 py-4 sm:px-6">
-            <a
-              href={actual.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-whatsapp w-full"
-            >
+            <a href={actual.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp w-full">
               <WhatsAppIcon className="size-6" />
               <span>
                 Enviar comprobante<span className="hidden min-[400px]:inline"> por WhatsApp</span>
@@ -232,12 +240,7 @@ export function BotonReservar({
 }) {
   const ctx = useContext(ReservaCtx);
   return (
-    <button
-      type="button"
-      aria-haspopup="dialog"
-      onClick={() => ctx?.abrir(opcion)}
-      className={className}
-    >
+    <button type="button" aria-haspopup="dialog" onClick={() => ctx?.abrir(opcion)} className={className}>
       {children}
     </button>
   );
