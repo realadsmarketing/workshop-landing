@@ -1,6 +1,6 @@
 # Progreso del proyecto
 
-**Fase actual:** Fase 0 — Preparación (en curso: falta GitHub + Vercel)
+**Fase actual:** Fase 0 — Preparación (en curso: falta activar GitHub Pages)
 
 ## Hecho
 - Plano guardado en `docs/PLANO.md`.
@@ -13,17 +13,25 @@
 - `.env.example` con la variable `WHATSAPP_PHONE`; `.env*` está en `.gitignore` (los secretos no se suben).
 - Dependencias sin vulnerabilidades conocidas (`npm audit` = 0).
 
+- Código subido a GitHub: https://github.com/realadsmarketing/workshop-landing (rama `main`).
+- Exportación estática (`output: "export"`) y workflow `.github/workflows/deploy.yml` que publica en GitHub Pages en cada push a `main`.
+
 ## Falta (Fase 0)
-- Subir el código a un repositorio de GitHub.
-- Conectar el repositorio a Vercel y ver la URL pública.
+- Activar GitHub Pages (Settings > Pages > Source: GitHub Actions) y ver la URL:
+  https://realadsmarketing.github.io/workshop-landing/
 
 ## Decisiones tomadas
 - Next.js 16 (no 15) porque la 15 traía una dependencia con un aviso de seguridad.
 - Carpeta `src/` para el código; App Router.
 - Sin base de datos ni correo en v1 (reservas por enlace wa.me).
+- **Publicación en GitHub Pages en lugar de Vercel** (el usuario no pudo configurar Vercel). Implica:
+  - Sitio 100% estático: no hay código de servidor; todo se arma al construir (build).
+  - Ruta base `/workshop-landing` (variable `PAGES_BASE_PATH` en el workflow). Archivos de `/public` se referencian con `asset()` de `src/lib/asset.ts`.
+  - `WHATSAPP_PHONE` se carga como *variable* de GitHub Actions (no secreto: el número es visible en el enlace de WhatsApp de todas formas).
+  - Repositorio público (requisito de GitHub Pages gratis).
 
 ## Pendiente de tu parte
-- [ ] Cuenta de GitHub y repositorio vacío creado.
-- [ ] Cuenta de Vercel (iniciar sesión con GitHub).
+- [x] Cuenta de GitHub y repositorio creado.
+- [ ] Activar GitHub Pages con fuente "GitHub Actions".
 - [ ] Logo real (SVG o PNG) — puede esperar a la Fase 1.
 - [ ] Número de WhatsApp Business (formato internacional sin +) — Fase 1.

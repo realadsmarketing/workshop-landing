@@ -1,10 +1,11 @@
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 
 // Fase 0: página inicial de prueba. En la Fase 1 se reemplaza por el Hero real.
 export default function Home() {
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-6 px-4 text-center">
-      <Image src="/brand/logo.svg" alt="Logo" width={160} height={48} priority />
+      <Image src={asset("/brand/logo.svg")} alt="Logo" width={160} height={48} priority />
       <h1 className="font-display text-3xl font-extrabold text-ink sm:text-4xl">
         Hola 👋 La landing del workshop está en construcción
       </h1>
