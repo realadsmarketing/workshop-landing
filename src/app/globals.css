@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
-/* Paleta del plano (sección 7) */
+/* Colores de la marca Real ADS (tomados del logo) */
 @theme {
-  --color-primary: #0f62fe;
-  --color-secondary: #0b5ed7;
-  --color-accent: #f6a623;
+  --color-navy: #0f1f57; /* azul marino del logo: textos y fondos oscuros */
+  --color-navy-dark: #0a1540;
+  --color-red: #ef0643; /* rojo del logo: detalles grandes y decoración */
+  --color-red-strong: #d10439; /* rojo un poco más oscuro: botones y textos pequeños (mejor contraste) */
   --color-bg: #f8faff;
-  --color-ink: #0b1b2b;
   --color-whatsapp: #25d366;
 }
 
@@ -22,5 +22,101 @@ html {
 
 body {
   background: var(--color-bg);
-  color: var(--color-ink);
+  color: var(--color-navy);
+}
+
+/* ---------- Botones ---------- */
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 text-base font-bold transition duration-200 select-none;
+    @apply focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-navy;
+    @apply active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply bg-red-strong text-white shadow-lg shadow-red/25 hover:-translate-y-0.5 hover:bg-red hover:shadow-xl hover:shadow-red/30;
+  }
+  .btn-outline {
+    @apply border-2 border-navy bg-white text-navy hover:-translate-y-0.5 hover:bg-navy hover:text-white;
+  }
+  .btn-whatsapp {
+    @apply bg-whatsapp text-navy-dark shadow-lg shadow-whatsapp/30 hover:-translate-y-0.5 hover:brightness-105;
+  }
+}
+
+/* ---------- Ventana de reserva ---------- */
+.reserva-dialog {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 92dvh;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: var(--color-bg);
+  color: var(--color-navy);
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 -10px 40px rgb(10 21 64 / 0.25);
+}
+@media (min-width: 640px) {
+  .reserva-dialog {
+    margin: auto;
+    max-width: 32rem;
+    max-height: 88dvh;
+    border-radius: 1.5rem;
+  }
+}
+.reserva-dialog::backdrop {
+  background: rgb(10 21 64 / 0.6);
+  backdrop-filter: blur(2px);
+}
+.reserva-dialog[open] {
+  animation: subir 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reserva-dialog[open]::backdrop {
+  animation: aparecer 0.2s ease-out;
+}
+
+/* ---------- Animaciones de entrada ---------- */
+.aparecer {
+  animation: subir 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--retraso, 0ms);
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes latido {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(239 6 67 / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(239 6 67 / 0);
+  }
+}
+.latido {
+  animation: latido 2s ease-in-out infinite;
+}
+
+/* Respeta a quien pidió menos movimiento en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

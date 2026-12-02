@@ -1,0 +1,244 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { CheckIcon, CloseIcon, CopyIcon, WhatsAppIcon } from "./icons";
+
+/* ----------------------------------------------------------------
+ * Tipos: los datos llegan ya preparados desde el servidor (page.tsx)
+ * ---------------------------------------------------------------- */
+export type Opcion = "completo" | "mitad";
+
+export type OpcionReserva = {
+  titulo: string;
+  monto: string;
+  nota?: string;
+  whatsappHref: string;
+};
+
+export type MetodoPago = {
+  nombre: string;
+  datos: { etiqueta: string; valor: string }[];
+};
+
+type Ctx = { abrir: (o: Opcion) => void };
+const ReservaCtx = createContext<Ctx | null>(null);
+
+/* ----------------------------------------------------------------
+ * Proveedor: guarda qué ventana está abierta y dibuja la ventana
+ * ---------------------------------------------------------------- */
+export function ReservaProvider({
+  opciones,
+  metodos,
+  children,
+}: {
+  opciones: Record<Opcion, OpcionReserva>;
+  metodos: MetodoPago[];
+  children: React.ReactNode;
+}) {
+  const [opcion, setOpcion] = useState<Opcion>("completo");
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const disparadorRef = useRef<HTMLElement | null>(null);
+
+  const abrir = useCallback((o: Opcion) => {
+    disparadorRef.current = document.activeElement as HTMLElement | null;
+    setOpcion(o);
+    dialogRef.current?.showModal();
+  }, []);
+
+  const cerrar = () => dialogRef.current?.close();
+
+  // Al cerrar, devolver el foco al botón que abrió la ventana (accesibilidad)
+  useEffect(() => {
+    const d = dialogRef.current;
+    if (!d) return;
+    const alCerrar = () => disparadorRef.current?.focus();
+    d.addEventListener("close", alCerrar);
+    return () => d.removeEventListener("close", alCerrar);
+  }, []);
+
+  const actual = opciones[opcion];
+
+  return (
+    <ReservaCtx.Provider value={{ abrir }}>
+      {children}
+
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="reserva-titulo"
+        className="reserva-dialog"
+        onClick={(e) => {
+          // Tocar fuera de la tarjeta cierra la ventana
+          if (e.target === e.currentTarget) cerrar();
+        }}
+      >
+        <div className="flex max-h-[inherit] flex-col">
+          {/* Encabezado */}
+          <div className="flex items-start justify-between gap-4 border-b border-navy/10 px-5 pt-5 pb-4 sm:px-6">
+            <div>
+              <p className="text-xs font-semibold tracking-wider text-red-strong uppercase">
+                Reserva tu cupo
+              </p>
+              <h2 id="reserva-titulo" className="font-display text-xl font-extrabold text-navy">
+                {actual.titulo}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={cerrar}
+              className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full text-navy/70 transition hover:bg-navy/5 hover:text-navy"
+              aria-label="Cerrar"
+            >
+              <CloseIcon className="size-5" />
+            </button>
+          </div>
+
+          {/* Contenido con scroll */}
+          <div className="overflow-y-auto px-5 py-5 sm:px-6">
+            {/* Selector entre pago completo y 50% */}
+            <div role="group" aria-label="Tipo de reserva" className="mb-5 grid grid-cols-2 gap-1 rounded-xl bg-navy/5 p-1">
+              {(["completo", "mitad"] as const).map((o) => (
+                <button
+                  key={o}
+                  type="button"
+                  aria-pressed={opcion === o}
+                  onClick={() => setOpcion(o)}
+                  className={`min-h-11 rounded-lg px-3 text-sm font-semibold transition ${
+                    opcion === o ? "bg-white text-navy shadow-sm" : "text-navy/70 hover:text-navy"
+                  }`}
+                >
+                  {o === "completo" ? "Pago completo" : "Reservar con 50%"}
+                </button>
+              ))}
+            </div>
+
+            <div className="mb-6 rounded-2xl bg-navy px-5 py-4 text-white">
+              <p className="text-sm text-white/80">Monto a pagar</p>
+              <p className="font-display text-3xl font-extrabold">{actual.monto}</p>
+              {actual.nota && <p className="mt-1 text-sm text-white/80">{actual.nota}</p>}
+            </div>
+
+            <ol className="space-y-6">
+              <Paso n={1} titulo="Paga con uno de estos métodos">
+                <div className="mt-3 space-y-3">
+                  {metodos.map((m) => (
+                    <div key={m.nombre} className="rounded-xl border border-navy/10 bg-white">
+                      <p className="border-b border-navy/10 px-4 py-2 text-sm font-bold text-navy">
+                        {m.nombre}
+                      </p>
+                      <dl className="divide-y divide-navy/5">
+                        {m.datos.map((d) => (
+                          <div key={d.etiqueta} className="flex items-center justify-between gap-3 py-1 pr-1 pl-4">
+                            <div className="min-w-0">
+                              <dt className="text-xs text-navy/60">{d.etiqueta}</dt>
+                              <dd className="truncate font-medium text-navy">{d.valor}</dd>
+                            </div>
+                            <BotonCopiar valor={d.valor} etiqueta={`${m.nombre}: ${d.etiqueta}`} />
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  ))}
+                </div>
+              </Paso>
+              <Paso n={2} titulo="Toma una captura del comprobante" />
+              <Paso n={3} titulo="Envíanos el comprobante por WhatsApp">
+                <p className="mt-1 text-sm text-navy/70">
+                  Se abrirá el chat con el mensaje listo. Adjunta la captura y envía.
+                </p>
+              </Paso>
+            </ol>
+          </div>
+
+          {/* Botón final fijo abajo */}
+          <div className="border-t border-navy/10 px-5 py-4 sm:px-6">
+            <a
+              href={actual.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-whatsapp w-full"
+            >
+              <WhatsAppIcon className="size-6" />
+              <span>
+                Enviar comprobante<span className="hidden min-[400px]:inline"> por WhatsApp</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </dialog>
+    </ReservaCtx.Provider>
+  );
+}
+
+function Paso({ n, titulo, children }: { n: number; titulo: string; children?: React.ReactNode }) {
+  return (
+    <li className="flex gap-3">
+      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-red-strong font-bold text-white" aria-hidden="true">
+        {n}
+      </span>
+      <div className="min-w-0 flex-1 pt-1">
+        <p className="font-semibold text-navy">
+          <span className="sr-only">Paso {n}: </span>
+          {titulo}
+        </p>
+        {children}
+      </div>
+    </li>
+  );
+}
+
+function BotonCopiar({ valor, etiqueta }: { valor: string; etiqueta: string }) {
+  const [copiado, setCopiado] = useState(false);
+
+  const copiar = async () => {
+    try {
+      await navigator.clipboard.writeText(valor);
+    } catch {
+      // Respaldo para navegadores sin acceso al portapapeles
+      const t = document.createElement("textarea");
+      t.value = valor;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand("copy");
+      t.remove();
+    }
+    setCopiado(true);
+    setTimeout(() => setCopiado(false), 1800);
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={copiar}
+      className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-navy transition hover:bg-navy/5"
+      aria-label={copiado ? `${etiqueta} copiado` : `Copiar ${etiqueta}`}
+    >
+      {copiado ? <CheckIcon className="size-4 text-green-700" /> : <CopyIcon className="size-4" />}
+      <span aria-live="polite">{copiado ? "Copiado" : "Copiar"}</span>
+    </button>
+  );
+}
+
+/* ----------------------------------------------------------------
+ * Botón que abre la ventana de reserva (se usa en varias partes)
+ * ---------------------------------------------------------------- */
+export function BotonReservar({
+  opcion,
+  className,
+  children,
+}: {
+  opcion: Opcion;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const ctx = useContext(ReservaCtx);
+  return (
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      onClick={() => ctx?.abrir(opcion)}
+      className={className}
+    >
+      {children}
+    </button>
+  );
+}

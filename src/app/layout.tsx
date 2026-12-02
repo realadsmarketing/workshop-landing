@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
+import { workshop } from "@/content/workshop";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const montserrat = Montserrat({
@@ -10,8 +11,8 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Workshop para asesores inmobiliarios",
-  description: "Reserva tu cupo por WhatsApp.",
+  title: `${workshop.nombre} · Workshop Real ADS`,
+  description: `${workshop.titulo}. ${workshop.fechas.texto}, ${workshop.fechas.duracion}. Reserva tu cupo por WhatsApp.`,
 };
 
 export default function RootLayout({
