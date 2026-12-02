@@ -1,6 +1,6 @@
 # Progreso del proyecto
 
-**Fase actual:** Fase 0 — Preparación (en curso: falta activar GitHub Pages)
+**Fase actual:** Fase 0 cerrada ✅ — siguiente: Fase 1 (Hero y botón de WhatsApp)
 
 ## Hecho
 - Plano guardado en `docs/PLANO.md`.
@@ -16,9 +16,13 @@
 - Código subido a GitHub: https://github.com/realadsmarketing/workshop-landing (rama `main`).
 - Exportación estática (`output: "export"`) y workflow `.github/workflows/deploy.yml` que publica en GitHub Pages en cada push a `main`.
 
-## Falta (Fase 0)
-- Activar GitHub Pages (Settings > Pages > Source: GitHub Actions) y ver la URL:
+- GitHub Pages activado (fuente: GitHub Actions). Sitio publicado en:
   https://realadsmarketing.github.io/workshop-landing/
+
+## Falta (Fase 1)
+- Hero con título, resumen, badge de fecha/hora y botón "Reservar por WhatsApp".
+- Enlace wa.me con mensaje prellenado y texto validado.
+- Primera vista sin scroll en móviles comunes.
 
 ## Decisiones tomadas
 - Next.js 16 (no 15) porque la 15 traía una dependencia con un aviso de seguridad.
@@ -32,6 +36,7 @@
 
 ## Pendiente de tu parte
 - [x] Cuenta de GitHub y repositorio creado.
-- [ ] Activar GitHub Pages con fuente "GitHub Actions".
+- [x] Activar GitHub Pages con fuente "GitHub Actions".
 - [ ] Logo real (SVG o PNG) — puede esperar a la Fase 1.
 - [ ] Número de WhatsApp Business (formato internacional sin +) — Fase 1.
+- [ ] Nombre del workshop, resumen de 1 línea, fecha y hora exactas — Fase 1.
