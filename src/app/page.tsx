@@ -6,6 +6,8 @@ import { BotonReservar, ReservaProvider, type Opcion, type OpcionReserva } from 
 import { CuentaRegresiva } from "@/components/CuentaRegresiva";
 import { Inclinar } from "@/components/Inclinar";
 import { CalendarIcon, ClockIcon, VideoIcon } from "@/components/icons";
+import { Aprenderas, Cierre, Equipo, ParaTi, Pie, Preguntas, Recibes } from "@/components/Secciones";
+import { RevelarAlBajar } from "@/components/RevelarAlBajar";
 
 /* --------------------------------------------------------------
  * Todo esto se calcula al construir la página (no en el navegador)
@@ -37,6 +39,19 @@ const opciones: Record<Opcion, OpcionReserva> = {
     whatsappHref: enlaceWhatsApp(telefono, rellenar(workshop.mensajes.mitad, valores(dolares(mitad)))),
   },
 };
+
+/** Enlace de WhatsApp general (pie de página), para consultas */
+const whatsappConsulta = enlaceWhatsApp(
+  telefono,
+  rellenar('Hola, tengo una pregunta sobre el workshop "{nombre}" ({fechas}).', valores("")),
+);
+
+const menu = [
+  { href: "#para-ti", texto: "¿Es para ti?" },
+  { href: "#aprenderas", texto: "Qué aprenderás" },
+  { href: "#equipo", texto: "Quiénes somos" },
+  { href: "#preguntas", texto: "Preguntas" },
+];
 
 const retraso = (ms: number) => ({ "--retraso": `${ms}ms` }) as React.CSSProperties;
 
@@ -90,6 +105,17 @@ export default function Home() {
           <a href="#inicio" aria-label="Real ADS, ir al inicio" className="rounded-md focus-visible:outline-3 focus-visible:outline-white">
             <Image src={asset("/brand/logo-blanco.png")} alt="Real ADS Marketing Inmobiliario" width={600} height={289} priority className="h-11 w-auto lg:h-14" />
           </a>
+          <nav aria-label="Secciones" className="hidden lg:block">
+            <ul className="flex gap-1">
+              {menu.map((m) => (
+                <li key={m.href}>
+                  <a href={m.href} className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white">
+                    {m.texto}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <BotonReservar opcion="completo" className="btn btn-primary btn-brillo min-h-11 px-4 text-sm">
             Reservar
           </BotonReservar>
@@ -227,7 +253,16 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <ParaTi />
+        <Aprenderas />
+        <Recibes />
+        <Equipo />
+        <Preguntas />
+        <Cierre precio={<Precio className="justify-center" />} />
       </main>
+      <Pie whatsappHref={whatsappConsulta} />
+      <RevelarAlBajar />
     </ReservaProvider>
   );
 }

@@ -59,3 +59,68 @@ export function VideoIcon({ className }: P) {
     </svg>
   );
 }
+
+const trazo = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+export function InstagramIcon({ className }: P) {
+  return (
+    <svg {...trazo} className={className}>
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function GuiaIcon({ className }: P) {
+  return (
+    <svg {...trazo} className={className}>
+      <path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19v-5" />
+      <path d="M8 7h7M8 11h5" />
+    </svg>
+  );
+}
+
+export function IAIcon({ className }: P) {
+  return (
+    <svg {...trazo} className={className}>
+      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />
+      <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
+    </svg>
+  );
+}
+
+export function ComunidadIcon({ className }: P) {
+  return (
+    <svg {...trazo} className={className}>
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+    </svg>
+  );
+}
+
+export function AcompanamientoIcon({ className }: P) {
+  return (
+    <svg {...trazo} className={className}>
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      <path d="M12 13.5s-3-1.8-3-3.8a1.7 1.7 0 0 1 3-1.1 1.7 1.7 0 0 1 3 1.1c0 2-3 3.8-3 3.8z" />
+    </svg>
+  );
+}
+
+export function ChevronIcon({ className }: P) {
+  return (
+    <svg {...trazo} className={className}>
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}

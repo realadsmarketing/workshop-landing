@@ -90,6 +90,100 @@ export const workshop = {
   },
 
   cupos: "Cupos limitados",
+
+  /** Texto del botón que aparece en cada sección y abre la reserva */
+  botonSeccion: "Esto es para mí",
+
+  /* ---------------- FASE 2: secciones ---------------- */
+
+  paraTi: {
+    etiqueta: "¿Es para ti?",
+    titulo: "Esto es para ti si…",
+    puntos: [
+      "Sientes que publicas sin una estrategia clara.",
+      "Ya publicas, pero tu crecimiento está estancado.",
+      "Quieres un sistema que te diga exactamente qué hacer y qué decir.",
+    ],
+    nota: "No importa si estás empezando o ya tienes experiencia: es data nueva, actualizada y lista para aplicar.",
+  },
+
+  aprenderas: {
+    etiqueta: "Lo que aprenderás",
+    titulo: "En 2 días aprenderás a",
+    puntos: [
+      { titulo: "Posicionar tu marca personal", texto: "Como referente indiscutible en tu mercado." },
+      { titulo: "Crear contenido estratégico", texto: "Que la gente realmente quiere seguir." },
+      { titulo: "Estructurar un embudo de ventas", texto: "Predecible, que multiplique tus cierres." },
+      { titulo: "Planificar metas y objetivos", texto: "Para saber qué hacer cada semana." },
+      { titulo: "Crecer en redes sociales", texto: "Sin pasar horas pensando qué publicar." },
+      { titulo: "Estructurar tu negocio en redes", texto: "Tu negocio inmobiliario, ordenado y visible." },
+    ],
+  },
+
+  recibes: {
+    etiqueta: "Incluido",
+    titulo: "Además vas a recibir",
+    puntos: [
+      { icono: "guia", titulo: "Guías exclusivas", texto: "Paso a paso para aplicar lo aprendido." },
+      { icono: "ia", titulo: "Prompts de IA", texto: "Para usar la inteligencia artificial a tu favor." },
+      { icono: "comunidad", titulo: "Comunidad exclusiva", texto: "Acceso a nuestra comunidad de asesores." },
+      { icono: "acompanamiento", titulo: "Acompañamiento", texto: "Seguimos contigo después del workshop." },
+    ],
+  },
+
+  equipo: {
+    etiqueta: "Quiénes te enseñan",
+    titulo: "Aprende con quienes lo hacen todos los días",
+    foto: { src: "/fotos/equipo-horizontal.webp", ancho: 1400, alto: 933 },
+    fotoAlt: "Isabella López y Ana Bello, de Real ADS",
+    personas: [
+      {
+        nombre: "Isabella López",
+        rol: "Estratega y consultora, especialista en Marketing Inmobiliario",
+        instagram: "andreaisabellal",
+      },
+      {
+        nombre: "Ana Bello",
+        rol: "Especialista en marca personal y planificación",
+        instagram: "belloanam",
+      },
+    ],
+    datos: [
+      { valor: "1ª", texto: "agencia de marketing inmobiliario de Venezuela" },
+      { valor: "6", texto: "años en el sector inmobiliario" },
+    ],
+  },
+
+  preguntas: {
+    etiqueta: "Preguntas frecuentes",
+    titulo: "¿Tienes dudas?",
+    lista: [
+      {
+        pregunta: "¿Necesito experiencia previa?",
+        respuesta:
+          "No. Sirve si estás empezando o si ya tienes experiencia: es información nueva, actualizada y lista para aplicar en tu negocio.",
+      },
+      {
+        pregunta: "¿Cómo y cuándo me conecto?",
+        respuesta:
+          "Es en vivo por Zoom, el 15 y 16 de diciembre de 5:00 pm a 7:00 pm (hora de Venezuela). Al confirmar tu pago te enviamos el enlace por WhatsApp.",
+      },
+      {
+        pregunta: "¿Cómo puedo pagar?",
+        respuesta:
+          "Por Pago Móvil (en bolívares a tasa BCV del euro), Binance o Zinli. Puedes pagar el total o reservar tu cupo con el 50%.",
+      },
+    ],
+  },
+
+  cierre: {
+    titulo: "No esperes a enero para empezar a facturar en grande",
+    resaltado: "El momento de liderar el mercado es hoy.",
+  },
+
+  redes: {
+    marca: { usuario: "realads.ve", nombre: "Real ADS" },
+  },
 } as const;
 
 export type Workshop = typeof workshop;

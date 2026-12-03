@@ -1,6 +1,6 @@
 # Progreso del proyecto
 
-**Fase actual:** Fase 1 cerrada ✅ (Hero con datos reales y diseño moderno) — siguiente: Fase 2
+**Fase actual:** Fase 2 cerrada ✅ (todas las secciones) — siguiente: Fase 3 (accesibilidad y revisión en celulares)
 
 ## Hecho
 ### Fase 0
@@ -26,8 +26,24 @@
 - Encabezado fijo de vidrio con logo blanco.
 - Probado: sin scroll en iPhone SE / iPhone 13 / Galaxy S8 / escritorio; sin errores; respeta "reducir movimiento".
 
+### Fase 2
+- Secciones nuevas (componentes en `src/components/Secciones.tsx`, textos en `src/content/workshop.ts`):
+  1. "Esto es para ti si…" (3 tarjetas + nota "no importa si estás empezando").
+  2. "En 2 días aprenderás a" (6 puntos numerados).
+  3. "Además vas a recibir" (fondo oscuro con vidrio: guías, prompts de IA, comunidad, acompañamiento).
+  4. "Quiénes te enseñan": foto horizontal, Isabella López y Ana Bello con su Instagram, datos "1ª agencia" y "6 años".
+  5. Preguntas frecuentes (acordeón accesible con `<details>`, se abre con transición suave).
+  6. Cierre: "No esperes a enero…", precio, botones y cuenta regresiva.
+  7. Pie: logo, @realads.ve, @andreaisabellal, @belloanam, WhatsApp de consultas.
+- Botón "Esto es para mí" en cada sección (6 en total) → abre la reserva.
+- Menú de anclas en el encabezado (solo escritorio).
+- Las secciones aparecen suavemente al bajar (`RevelarAlBajar.tsx`); si JavaScript falla, todo se ve igual.
+- Probado: todos los elementos táctiles ≥ 44 px, sin errores, primera vista sin scroll en todos los tamaños.
+
 ## Falta
-- Fase 2: quiénes son (fotos + nombres), agenda, beneficios, FAQ, CTA final y footer.
+- Fase 3: revisión de accesibilidad (contraste, lector de pantalla, teclado) y pruebas en más tamaños.
+- Fase 4: imagen y textos para compartir en redes (Open Graph), velocidad (Lighthouse).
+- Fase 5: dominio propio (opcional) y prueba real de reserva.
 
 ## Decisiones tomadas
 - Next.js 16 (no 15) porque la 15 traía una dependencia con un aviso de seguridad.
@@ -50,5 +66,6 @@
 - [x] Fechas: 15 y 16 de diciembre, 2 horas cada día, hora de Venezuela.
 - [x] Hora, precio, datos de pago, modalidad (Zoom), título aprobado, fotos.
 - [ ] Confirmar fecha límite del otro 50% (supuesto: antes del inicio, 15 de dic).
-- [ ] Nombres y una línea de presentación de cada persona de las fotos — Fase 2.
-- [ ] Textos de agenda, beneficios y FAQ (o aprobar los que proponga) — Fase 2.
+- [x] Nombres, roles, Instagram, contenido de aprendizaje, bonos, para quién es.
+- [ ] Confirmar respuesta FAQ "Al confirmar tu pago te enviamos el enlace de Zoom por WhatsApp" (supuesto).
+- [ ] ¿Queda grabado? ¿Hay certificado? (si sí, se puede agregar como pregunta).
