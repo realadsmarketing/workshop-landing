@@ -8,6 +8,7 @@ import { Inclinar } from "@/components/Inclinar";
 import { CalendarIcon, ClockIcon, VideoIcon } from "@/components/icons";
 import { Aprenderas, Cierre, Equipo, ParaTi, Pie, Preguntas, Recibes } from "@/components/Secciones";
 import { RevelarAlBajar } from "@/components/RevelarAlBajar";
+import { MenuSecciones } from "@/components/MenuSecciones";
 
 /* --------------------------------------------------------------
  * Todo esto se calcula al construir la página (no en el navegador)
@@ -45,13 +46,6 @@ const whatsappConsulta = enlaceWhatsApp(
   telefono,
   rellenar('Hola, tengo una pregunta sobre el workshop "{nombre}" ({fechas}).', valores("")),
 );
-
-const menu = [
-  { href: "#para-ti", texto: "¿Es para ti?" },
-  { href: "#aprenderas", texto: "Qué aprenderás" },
-  { href: "#equipo", texto: "Quiénes somos" },
-  { href: "#preguntas", texto: "Preguntas" },
-];
 
 const retraso = (ms: number) => ({ "--retraso": `${ms}ms` }) as React.CSSProperties;
 
@@ -100,26 +94,18 @@ export default function Home() {
       notaBolivares={workshop.pago.notaBolivares}
     >
       {/* ---------------- Encabezado (vidrio) ---------------- */}
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-white/10 bg-navy-dark/60 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:h-20">
-          <a href="#inicio" aria-label="Real ADS, ir al inicio" className="rounded-md focus-visible:outline-3 focus-visible:outline-white">
-            <Image src={asset("/brand/logo-blanco.png")} alt="Real ADS Marketing Inmobiliario" width={600} height={289} priority className="h-11 w-auto lg:h-14" />
+      <header className="fixed inset-x-0 top-0 z-30 border-b border-white/10 bg-navy-dark/85 backdrop-blur-xl">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:h-20">
+          <a href="#inicio" aria-label="Real ADS, ir al inicio" className="block rounded-md py-1 focus-visible:outline-3 focus-visible:outline-white">
+            <Image src={asset("/brand/logo-blanco.png")} alt="Real ADS Marketing Inmobiliario" width={600} height={289} priority className="h-9 w-auto lg:h-14" />
           </a>
-          <nav aria-label="Secciones" className="hidden lg:block">
-            <ul className="flex gap-1">
-              {menu.map((m) => (
-                <li key={m.href}>
-                  <a href={m.href} className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white">
-                    {m.texto}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <MenuSecciones items={workshop.menu} variante="escritorio" />
           <BotonReservar opcion="completo" className="btn btn-primary btn-brillo min-h-11 px-4 text-sm">
             Reservar
           </BotonReservar>
         </div>
+        {/* Barra de botones para moverse por la página (celular y tablet) */}
+        <MenuSecciones items={workshop.menu} variante="movil" />
       </header>
 
       <main id="inicio">
@@ -133,10 +119,10 @@ export default function Home() {
             <div className="luz -bottom-32 left-1/4 size-72 bg-red/70" style={{ animationDelay: "-9s" }} />
           </div>
 
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-[4.75rem] pb-16 min-[380px]:pt-20 sm:px-6 sm:pt-28 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pt-28 lg:pb-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-[6.5rem] pb-16 min-[380px]:pt-[6.75rem] sm:px-6 sm:pt-32 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pt-28 lg:pb-20">
             {/* ---- Columna de texto ---- */}
             <div>
-              <p className="aparecer glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold sm:text-sm">
+              <p className="aparecer glass hidden items-center min-[380px]:inline-flex gap-2 rounded-full px-3 py-1.5 text-xs font-semibold sm:text-sm">
                 <span className="latido size-2 rounded-full bg-red" aria-hidden="true" />
                 {workshop.etiqueta}
               </p>

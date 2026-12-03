@@ -40,7 +40,16 @@
 - Las secciones aparecen suavemente al bajar (`RevelarAlBajar.tsx`); si JavaScript falla, todo se ve igual.
 - Probado: todos los elementos táctiles ≥ 44 px, sin errores, primera vista sin scroll en todos los tamaños.
 
+### Ajustes después de la Fase 2
+- Nombre "Andrea Isabella López" (más reconocible). Orden igual a la foto: Ana Bello (izq.), Andrea Isabella López (der.).
+- Fotos individuales redondas de cada una (`public/fotos/ana-bello.webp`, `andrea-isabella-lopez.webp`).
+- Dato "+200 asesores inmobiliarios formados" y frase de casos de éxito.
+- Pregunta "¿Queda grabado?" → No, 100% en vivo; por eso incluyen la comunidad.
+- **Barra de botones en celular** debajo del encabezado (Para ti · Aprenderás · Incluye · Equipo · Dudas): marca la sección activa y se desliza sola (`MenuSecciones.tsx`). En escritorio, el menú de arriba también marca la sección.
+- Tarjetas más compactas en celular (ícono al lado del texto).
+
 ## Falta
+- Sección "Casos de éxito" cuando el usuario envíe testimonios (capturas o frases con nombre y permiso).
 - Fase 3: revisión de accesibilidad (contraste, lector de pantalla, teclado) y pruebas en más tamaños.
 - Fase 4: imagen y textos para compartir en redes (Open Graph), velocidad (Lighthouse).
 - Fase 5: dominio propio (opcional) y prueba real de reserva.
@@ -67,5 +76,5 @@
 - [x] Hora, precio, datos de pago, modalidad (Zoom), título aprobado, fotos.
 - [ ] Confirmar fecha límite del otro 50% (supuesto: antes del inicio, 15 de dic).
 - [x] Nombres, roles, Instagram, contenido de aprendizaje, bonos, para quién es.
-- [ ] Confirmar respuesta FAQ "Al confirmar tu pago te enviamos el enlace de Zoom por WhatsApp" (supuesto).
-- [ ] ¿Queda grabado? ¿Hay certificado? (si sí, se puede agregar como pregunta).
+- [x] Enlace de Zoom por WhatsApp al confirmar pago (confirmado). No queda grabado.
+- [ ] Testimonios / casos de éxito (capturas, frases, resultados) con permiso de las personas.

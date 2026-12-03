@@ -94,6 +94,15 @@ export const workshop = {
   /** Texto del botón que aparece en cada sección y abre la reserva */
   botonSeccion: "Esto es para mí",
 
+  /** Botones de la barra de navegación (id de la sección → texto corto) */
+  menu: [
+    { id: "para-ti", texto: "Para ti" },
+    { id: "aprenderas", texto: "Aprenderás" },
+    { id: "recibes", texto: "Incluye" },
+    { id: "equipo", texto: "Equipo" },
+    { id: "preguntas", texto: "Dudas" },
+  ],
+
   /* ---------------- FASE 2: secciones ---------------- */
 
   paraTi: {
@@ -135,23 +144,29 @@ export const workshop = {
     etiqueta: "Quiénes te enseñan",
     titulo: "Aprende con quienes lo hacen todos los días",
     foto: { src: "/fotos/equipo-horizontal.webp", ancho: 1400, alto: 933 },
-    fotoAlt: "Isabella López y Ana Bello, de Real ADS",
+    fotoAlt: "Ana Bello (izquierda) y Andrea Isabella López (derecha), de Real ADS",
     personas: [
-      {
-        nombre: "Isabella López",
-        rol: "Estratega y consultora, especialista en Marketing Inmobiliario",
-        instagram: "andreaisabellal",
-      },
       {
         nombre: "Ana Bello",
         rol: "Especialista en marca personal y planificación",
         instagram: "belloanam",
+        foto: "/fotos/ana-bello.webp",
+      },
+      {
+        nombre: "Andrea Isabella López",
+        rol: "Estratega y consultora, especialista en Marketing Inmobiliario",
+        instagram: "andreaisabellal",
+        foto: "/fotos/andrea-isabella-lopez.webp",
       },
     ],
     datos: [
       { valor: "1ª", texto: "agencia de marketing inmobiliario de Venezuela" },
       { valor: "6", texto: "años en el sector inmobiliario" },
+      { valor: "+200", texto: "asesores inmobiliarios formados" },
     ],
+    /** Frase debajo del título */
+    texto:
+      "Somos la primera agencia de marketing inmobiliario de Venezuela. Hemos formado a más de 200 asesores y tenemos casos de éxito que nos llenan de orgullo.",
   },
 
   preguntas: {
@@ -172,6 +187,11 @@ export const workshop = {
         pregunta: "¿Cómo puedo pagar?",
         respuesta:
           "Por Pago Móvil (en bolívares a tasa BCV del euro), Binance o Zinli. Puedes pagar el total o reservar tu cupo con el 50%.",
+      },
+      {
+        pregunta: "¿Queda grabado?",
+        respuesta:
+          "No, es 100% en vivo. Por eso incluimos acceso a nuestra comunidad exclusiva, donde sigues aprendiendo, resuelves dudas y te acompañamos después del workshop.",
       },
     ],
   },

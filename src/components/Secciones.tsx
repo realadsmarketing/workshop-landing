@@ -67,21 +67,21 @@ export function BotonParaMi({ oscuro = false, className = "" }: { oscuro?: boole
 export function ParaTi() {
   const s = workshop.paraTi;
   return (
-    <section id="para-ti" className="scroll-mt-20 bg-bg py-20 sm:py-28" aria-labelledby="para-ti-titulo">
+    <section id="para-ti" className="scroll-mt-12 lg:scroll-mt-0 bg-bg py-20 sm:py-28" aria-labelledby="para-ti-titulo">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Encabezado id="para-ti-titulo" etiqueta={s.etiqueta} titulo={s.titulo} centrado />
-        <ul className="mx-auto mt-10 grid max-w-4xl gap-4 sm:grid-cols-3">
+        <ul className="mx-auto mt-8 grid max-w-4xl gap-3 sm:mt-10 sm:grid-cols-3 sm:gap-4">
           {s.puntos.map((p, i) => (
             <li
               key={p}
               data-revelar
               style={d(i * 100)}
-              className="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-navy/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/10"
+              className="group flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 sm:block sm:p-6 ring-navy/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/10"
             >
-              <span className="grid size-10 place-items-center rounded-xl bg-red/10 text-red-strong transition group-hover:bg-red-strong group-hover:text-white">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-red/10 text-red-strong transition group-hover:bg-red-strong group-hover:text-white">
                 <CheckIcon className="size-5" />
               </span>
-              <p className="mt-4 text-lg leading-snug font-semibold text-navy">{p}</p>
+              <p className="text-base leading-snug font-semibold text-navy sm:mt-4 sm:text-lg">{p}</p>
             </li>
           ))}
         </ul>
@@ -98,7 +98,7 @@ export function ParaTi() {
 export function Aprenderas() {
   const s = workshop.aprenderas;
   return (
-    <section id="aprenderas" className="scroll-mt-20 bg-white py-20 sm:py-28" aria-labelledby="aprenderas-titulo">
+    <section id="aprenderas" className="scroll-mt-12 lg:scroll-mt-0 bg-white py-20 sm:py-28" aria-labelledby="aprenderas-titulo">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Encabezado id="aprenderas-titulo" etiqueta={s.etiqueta} titulo={s.titulo} />
         <ol className="mt-10 grid gap-x-10 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -141,7 +141,7 @@ export function Recibes() {
   return (
     <section
       id="recibes"
-      className="hero-fondo relative isolate scroll-mt-20 overflow-hidden py-20 text-white sm:py-28"
+      className="hero-fondo relative isolate scroll-mt-12 lg:scroll-mt-0 overflow-hidden py-20 text-white sm:py-28"
       aria-labelledby="recibes-titulo"
     >
       <div aria-hidden="true" className="absolute inset-0 -z-10">
@@ -150,7 +150,7 @@ export function Recibes() {
       </div>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Encabezado id="recibes-titulo" etiqueta={s.etiqueta} titulo={s.titulo} oscuro centrado />
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {s.puntos.map((p, i) => {
             const Icono = iconos[p.icono];
             return (
@@ -158,13 +158,15 @@ export function Recibes() {
                 key={p.titulo}
                 data-revelar
                 style={d(i * 100)}
-                className="glass rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:bg-white/12"
+                className="glass flex items-start gap-4 rounded-2xl p-4 transition duration-300 sm:block sm:p-6 hover:-translate-y-1 hover:bg-white/12"
               >
-                <span className="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-red to-red-strong shadow-lg shadow-red/30">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br sm:size-12 from-red to-red-strong shadow-lg shadow-red/30">
                   <Icono className="size-6" />
                 </span>
-                <h3 className="mt-5 text-lg font-bold">{p.titulo}</h3>
-                <p className="mt-1 text-white/75">{p.texto}</p>
+                <div>
+                  <h3 className="text-lg font-bold sm:mt-5">{p.titulo}</h3>
+                  <p className="mt-1 text-white/75">{p.texto}</p>
+                </div>
               </li>
             );
           })}
@@ -179,7 +181,7 @@ export function Recibes() {
 export function Equipo() {
   const s = workshop.equipo;
   return (
-    <section id="equipo" className="scroll-mt-20 bg-bg py-20 sm:py-28" aria-labelledby="equipo-titulo">
+    <section id="equipo" className="scroll-mt-12 lg:scroll-mt-0 bg-bg py-20 sm:py-28" aria-labelledby="equipo-titulo">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
         <div data-revelar className="relative">
           <div className="overflow-hidden rounded-[2rem] shadow-2xl shadow-navy/15">
@@ -193,10 +195,10 @@ export function Equipo() {
             />
           </div>
           {/* Datos destacados sobre la foto */}
-          <div className="glass-claro mt-4 grid grid-cols-2 divide-x divide-navy/10 rounded-2xl py-4 shadow-xl shadow-navy/10 sm:absolute sm:right-8 sm:-bottom-6 sm:left-8 sm:mt-0">
+          <div className="glass-claro mt-4 grid grid-cols-3 divide-x divide-navy/10 rounded-2xl py-4 shadow-xl shadow-navy/10 sm:absolute sm:right-8 sm:-bottom-6 sm:left-8 sm:mt-0">
             {s.datos.map((x) => (
-              <div key={x.texto} className="px-4 text-center">
-                <p className="font-display text-3xl font-extrabold text-red-strong">{x.valor}</p>
+              <div key={x.texto} className="px-2 text-center sm:px-4">
+                <p className="font-display text-2xl font-extrabold text-red-strong sm:text-3xl">{x.valor}</p>
                 <p className="text-xs leading-snug font-medium text-navy/80 sm:text-sm">{x.texto}</p>
               </div>
             ))}
@@ -205,16 +207,26 @@ export function Equipo() {
 
         <div className="sm:mt-6 lg:mt-0">
           <Encabezado id="equipo-titulo" etiqueta={s.etiqueta} titulo={s.titulo} />
+          <p data-revelar className="mt-4 text-base text-navy/75 sm:text-lg">
+            {s.texto}
+          </p>
           <ul className="mt-8 space-y-4">
             {s.personas.map((p, i) => (
               <li
                 key={p.nombre}
                 data-revelar
                 style={d(i * 120)}
-                className="flex items-center justify-between gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-navy/5"
+                className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-navy/5 sm:p-5"
               >
-                <div>
-                  <h3 className="font-display text-xl font-extrabold text-navy">{p.nombre}</h3>
+                <Image
+                  src={asset(p.foto)}
+                  alt=""
+                  width={240}
+                  height={240}
+                  className="size-16 shrink-0 rounded-full object-cover ring-2 ring-red/70 ring-offset-2 sm:size-20"
+                />
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-display text-lg leading-tight font-extrabold text-navy sm:text-xl">{p.nombre}</h3>
                   <p className="mt-1 text-sm text-navy/70 sm:text-base">{p.rol}</p>
                 </div>
                 <a
@@ -240,7 +252,7 @@ export function Equipo() {
 export function Preguntas() {
   const s = workshop.preguntas;
   return (
-    <section id="preguntas" className="scroll-mt-20 bg-white py-20 sm:py-28" aria-labelledby="preguntas-titulo">
+    <section id="preguntas" className="scroll-mt-12 lg:scroll-mt-0 bg-white py-20 sm:py-28" aria-labelledby="preguntas-titulo">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <Encabezado id="preguntas-titulo" etiqueta={s.etiqueta} titulo={s.titulo} centrado />
         <div className="mt-10 space-y-3">
