@@ -6,6 +6,11 @@ import { CuentaRegresiva } from "./CuentaRegresiva";
 import {
   AcompanamientoIcon,
   CheckIcon,
+  ComentarioIcon,
+  ComillasIcon,
+  CompartirIcon,
+  CorazonIcon,
+  GrabacionIcon,
   ChevronIcon,
   ComunidadIcon,
   GuiaIcon,
@@ -134,6 +139,7 @@ const iconos = {
   ia: IAIcon,
   comunidad: ComunidadIcon,
   acompanamiento: AcompanamientoIcon,
+  grabacion: GrabacionIcon,
 } as const;
 
 export function Recibes() {
@@ -150,7 +156,7 @@ export function Recibes() {
       </div>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Encabezado id="recibes-titulo" etiqueta={s.etiqueta} titulo={s.titulo} oscuro centrado />
-        <ul className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+        <ul className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
           {s.puntos.map((p, i) => {
             const Icono = iconos[p.icono];
             return (
@@ -248,11 +254,93 @@ export function Equipo() {
   );
 }
 
+/* ---------- 4b. Resultados: comentarios + caso de éxito ---------- */
+const iconosMetrica = [CorazonIcon, ComentarioIcon, CompartirIcon];
+
+export function Resultados() {
+  const s = workshop.resultados;
+  const c = s.caso;
+  return (
+    <section id="resultados" className="scroll-mt-12 bg-white py-20 sm:py-28 lg:scroll-mt-0" aria-labelledby="resultados-titulo">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Encabezado id="resultados-titulo" etiqueta={s.etiqueta} titulo={s.titulo} centrado />
+
+        {/* Comentarios: en celular se deslizan de lado; en pantallas grandes, cuadrícula */}
+        <ul
+          data-revelar
+          className="sin-barra -mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4"
+          aria-label="Comentarios de clientes"
+        >
+          {s.comentarios.map((q) => (
+            <li
+              key={q.texto}
+              className="w-[80%] shrink-0 snap-center rounded-2xl bg-bg p-5 ring-1 ring-navy/5 transition duration-300 sm:w-auto sm:hover:-translate-y-1 sm:hover:shadow-lg sm:hover:shadow-navy/5"
+            >
+              <figure>
+                <ComillasIcon className="size-7 text-red/70" />
+                <blockquote className="mt-3 text-base leading-relaxed font-medium text-navy">{q.texto}</blockquote>
+                <figcaption className="mt-4 flex items-center gap-2 text-sm text-navy/70">
+                  <span aria-hidden="true" className="h-0.5 w-5 rounded-full bg-red" />
+                  {q.autor}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-center text-xs text-navy/60 sm:hidden" aria-hidden="true">
+          Desliza para ver más →
+        </p>
+
+        {/* Caso de éxito: video con IA */}
+        <div
+          data-revelar
+          className="hero-fondo relative isolate mt-12 grid overflow-hidden rounded-[2rem] text-white shadow-2xl shadow-navy/20 md:grid-cols-[1fr_1.1fr]"
+        >
+          <div aria-hidden="true" className="luz -top-20 -right-20 -z-10 size-72 bg-red/60" />
+          <div className="relative h-64 md:h-auto">
+            <Image
+              src={asset(c.foto.src)}
+              alt={c.fotoAlt}
+              width={c.foto.ancho}
+              height={c.foto.alto}
+              sizes="(min-width: 768px) 480px, 100vw"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-dark/80 to-transparent md:bg-gradient-to-r md:from-transparent md:to-navy-dark/60" />
+            <span className="glass absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold">
+              <GrabacionIcon className="size-4" /> Video con IA
+            </span>
+          </div>
+          <div className="p-6 sm:p-10">
+            <p className="text-xs font-bold tracking-[0.2em] text-[#ff8fab] uppercase">{c.etiqueta}</p>
+            <h3 className="mt-2 font-display text-2xl leading-tight font-extrabold sm:text-3xl">{c.titulo}</h3>
+            <ul className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+              {c.metricas.map((m, i) => {
+                const Icono = iconosMetrica[i] ?? CorazonIcon;
+                return (
+                  <li key={m.texto} className="glass rounded-2xl px-2 py-4 text-center">
+                    <Icono className="mx-auto size-5 text-[#ff8fab]" />
+                    <p className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">{m.valor}</p>
+                    <p className="text-xs text-white/75 sm:text-sm">{m.texto}</p>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-6 text-white/80">{c.nota}</p>
+          </div>
+        </div>
+
+        <BotonParaMi />
+      </div>
+    </section>
+  );
+}
+
 /* ---------- 5. Preguntas (acordeón accesible) ---------- */
 export function Preguntas() {
   const s = workshop.preguntas;
   return (
-    <section id="preguntas" className="scroll-mt-12 lg:scroll-mt-0 bg-white py-20 sm:py-28" aria-labelledby="preguntas-titulo">
+    <section id="preguntas" className="scroll-mt-12 lg:scroll-mt-0 bg-bg py-20 sm:py-28" aria-labelledby="preguntas-titulo">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <Encabezado id="preguntas-titulo" etiqueta={s.etiqueta} titulo={s.titulo} centrado />
         <div className="mt-10 space-y-3">
@@ -261,7 +349,7 @@ export function Preguntas() {
               key={q.pregunta}
               data-revelar
               style={d(i * 80)}
-              className="faq group rounded-2xl bg-bg ring-1 ring-navy/5 open:bg-white open:shadow-lg open:shadow-navy/5 open:ring-navy/10"
+              className="faq group rounded-2xl bg-white ring-1 ring-navy/5 open:bg-white open:shadow-lg open:shadow-navy/5 open:ring-navy/10"
             >
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left text-lg font-semibold text-navy focus-visible:outline-3 focus-visible:outline-navy [&::-webkit-details-marker]:hidden">
                 {q.pregunta}

@@ -6,7 +6,7 @@ import { BotonReservar, ReservaProvider, type Opcion, type OpcionReserva } from 
 import { CuentaRegresiva } from "@/components/CuentaRegresiva";
 import { Inclinar } from "@/components/Inclinar";
 import { CalendarIcon, ClockIcon, VideoIcon } from "@/components/icons";
-import { Aprenderas, Cierre, Equipo, ParaTi, Pie, Preguntas, Recibes } from "@/components/Secciones";
+import { Aprenderas, Cierre, Equipo, ParaTi, Pie, Preguntas, Recibes, Resultados } from "@/components/Secciones";
 import { RevelarAlBajar } from "@/components/RevelarAlBajar";
 import { MenuSecciones } from "@/components/MenuSecciones";
 
@@ -244,6 +244,7 @@ export default function Home() {
         <Aprenderas />
         <Recibes />
         <Equipo />
+        <Resultados />
         <Preguntas />
         <Cierre precio={<Precio className="justify-center" />} />
       </main>

@@ -48,8 +48,14 @@
 - **Barra de botones en celular** debajo del encabezado (Para ti · Aprenderás · Incluye · Equipo · Dudas): marca la sección activa y se desliza sola (`MenuSecciones.tsx`). En escritorio, el menú de arriba también marca la sección.
 - Tarjetas más compactas en celular (ícono al lado del texto).
 
+### Resultados y grabación
+- Sección **Resultados** (`Resultados()` en `Secciones.tsx`) después de Equipo: 4 comentarios reales de clientes en texto, **sin nombres ni cuentas** (pedido del usuario), con descripciones neutras; carrusel deslizable en celular, cuadrícula en escritorio.
+- Caso de éxito "Video creado con IA para un desarrollo inmobiliario": 368 me gusta, 305 comentarios, 344 compartidos. Imagen recortada sin el nombre de la cuenta (`public/fotos/video-ia.webp`).
+- No se agregaron estrellas ni calificaciones que los clientes no dieron.
+- **La clase queda grabada**: acceso 72 horas + acompañamiento. Nuevo beneficio "Grabación por 72 horas" y FAQ actualizada.
+- Botón "Resultados" en la barra de navegación (celular y escritorio).
+
 ## Falta
-- Sección "Casos de éxito" cuando el usuario envíe testimonios (capturas o frases con nombre y permiso).
 - Fase 3: revisión de accesibilidad (contraste, lector de pantalla, teclado) y pruebas en más tamaños.
 - Fase 4: imagen y textos para compartir en redes (Open Graph), velocidad (Lighthouse).
 - Fase 5: dominio propio (opcional) y prueba real de reserva.
@@ -77,4 +83,4 @@
 - [ ] Confirmar fecha límite del otro 50% (supuesto: antes del inicio, 15 de dic).
 - [x] Nombres, roles, Instagram, contenido de aprendizaje, bonos, para quién es.
 - [x] Enlace de Zoom por WhatsApp al confirmar pago (confirmado). No queda grabado.
-- [ ] Testimonios / casos de éxito (capturas, frases, resultados) con permiso de las personas.
+- [x] Testimonios y caso de éxito (sin nombres). Grabación 72 h confirmada.

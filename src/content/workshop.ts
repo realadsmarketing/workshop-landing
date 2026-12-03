@@ -100,6 +100,7 @@ export const workshop = {
     { id: "aprenderas", texto: "Aprenderás" },
     { id: "recibes", texto: "Incluye" },
     { id: "equipo", texto: "Equipo" },
+    { id: "resultados", texto: "Resultados" },
     { id: "preguntas", texto: "Dudas" },
   ],
 
@@ -136,6 +137,7 @@ export const workshop = {
       { icono: "guia", titulo: "Guías exclusivas", texto: "Paso a paso para aplicar lo aprendido." },
       { icono: "ia", titulo: "Prompts de IA", texto: "Para usar la inteligencia artificial a tu favor." },
       { icono: "comunidad", titulo: "Comunidad exclusiva", texto: "Acceso a nuestra comunidad de asesores." },
+      { icono: "grabacion", titulo: "Grabación por 72 horas", texto: "Repasa la clase cuando quieras." },
       { icono: "acompanamiento", titulo: "Acompañamiento", texto: "Seguimos contigo después del workshop." },
     ],
   },
@@ -191,9 +193,45 @@ export const workshop = {
       {
         pregunta: "¿Queda grabado?",
         respuesta:
-          "No, es 100% en vivo. Por eso incluimos acceso a nuestra comunidad exclusiva, donde sigues aprendiendo, resuelves dudas y te acompañamos después del workshop.",
+          "Sí. La clase queda grabada para los asistentes, con acceso por 72 horas. Además tienes acompañamiento y acceso a nuestra comunidad exclusiva.",
       },
     ],
+  },
+
+  resultados: {
+    etiqueta: "Resultados reales",
+    titulo: "Lo que dicen quienes ya trabajaron con nosotras",
+    /** Comentarios reales de clientes (sin nombres, a pedido de Real ADS) */
+    comentarios: [
+      {
+        texto: "Todo estuvo 100/10, sin duda repetiría la experiencia.",
+        autor: "Miembro de nuestra comunidad inmobiliaria",
+      },
+      {
+        texto: "Son admirables y dan ganas de seguir intentando. Excelentes exponentes, la recepción 10/10.",
+        autor: "Participante de nuestro evento",
+      },
+      {
+        texto: "Súper profesional… y un mensaje 100% real, no es publicidad engañosa.",
+        autor: "Comentario sobre un video que creamos para un cliente",
+      },
+      {
+        texto: "Todo estuvo excelente. Gracias por esa iniciativa de networking que tanto valor nos aporta a todos.",
+        autor: "Miembro de nuestra comunidad inmobiliaria",
+      },
+    ],
+    caso: {
+      etiqueta: "Caso de éxito",
+      titulo: "Un video creado con IA para un desarrollo inmobiliario",
+      foto: { src: "/fotos/video-ia.webp", ancho: 600, alto: 635 },
+      fotoAlt: "Toma aérea de un desarrollo inmobiliario en construcción, del video creado con IA",
+      metricas: [
+        { valor: "368", texto: "me gusta" },
+        { valor: "305", texto: "comentarios" },
+        { valor: "344", texto: "veces compartido" },
+      ],
+      nota: "Contenido estratégico + IA = conversación real con potenciales compradores.",
+    },
   },
 
   cierre: {
