@@ -89,6 +89,22 @@ export const workshop = {
       'Hola, quiero reservar mi cupo para el workshop "{nombre}" ({fechas}) con el 50%. Ya pagué {monto} y te envío el comprobante.\nMi nombre es: ',
   },
 
+  /** Lista de espera: para quien no puede pagar hoy. Llega a WhatsApp para hacer seguimiento. */
+  listaEspera: {
+    enlace: "¿Aún no puedes pagar? Anótate en la lista de espera",
+    /** Versión corta (dentro de la ventana de reserva) */
+    enlaceCorto: "¿Aún no puedes pagar? Lista de espera",
+    titulo: "Lista de espera",
+    texto: "Déjanos tu nombre y te escribimos por WhatsApp para hacerte seguimiento y resolver tus dudas.",
+    pregunta: "¿Qué te detiene hoy?",
+    motivos: ["El pago", "El horario", "Quiero más información", "Otro motivo"],
+    boton: "Anotarme por WhatsApp",
+    listo: "¡Casi listo! Envía el mensaje que se abrió en WhatsApp para quedar en la lista.",
+    /** {nombre}, {fechas}, {persona} y {motivo} se reemplazan */
+    mensaje:
+      'Hola, quiero anotarme en la lista de espera del workshop "{nombre}" ({fechas}).\nMi nombre es: {persona}\nLo que me detiene hoy: {motivo}',
+  },
+
   cupos: "Cupos limitados",
 
   /** Texto del botón que aparece en cada sección y abre la reserva */

@@ -2,6 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { CheckIcon, CloseIcon, CopyIcon, WhatsAppIcon } from "./icons";
+import { ListaEspera } from "./ListaEspera";
+import { workshop } from "@/content/workshop";
 
 /* ----------------------------------------------------------------
  * Tipos: los datos llegan ya preparados desde el servidor (page.tsx)
@@ -22,7 +24,7 @@ export type MetodoPago = {
   datos: { etiqueta: string; valor: string; copiar?: string }[];
 };
 
-type Ctx = { abrir: (o: Opcion) => void };
+type Ctx = { abrir: (o: Opcion) => void; abrirLista: () => void };
 const ReservaCtx = createContext<Ctx | null>(null);
 
 /* ----------------------------------------------------------------
@@ -32,11 +34,14 @@ export function ReservaProvider({
   opciones,
   metodos,
   notaBolivares,
+  telefono,
   children,
 }: {
   opciones: Record<Opcion, OpcionReserva>;
   metodos: MetodoPago[];
   notaBolivares?: string;
+  /** Número de WhatsApp ya validado (para la lista de espera) */
+  telefono: string;
   children: React.ReactNode;
 }) {
   const [opcion, setOpcion] = useState<Opcion>("completo");
@@ -51,6 +56,29 @@ export function ReservaProvider({
 
   const cerrar = () => dialogRef.current?.close();
 
+  // Lista de espera: si se abre desde la reserva, se cierra la reserva primero
+  const listaRef = useRef<HTMLDialogElement>(null);
+  const disparadorListaRef = useRef<HTMLElement | null>(null);
+  const abrirLista = useCallback(() => {
+    const d = dialogRef.current;
+    if (d?.open) {
+      disparadorListaRef.current = disparadorRef.current;
+      disparadorRef.current = null;
+      d.close();
+    } else {
+      disparadorListaRef.current = document.activeElement as HTMLElement | null;
+    }
+    listaRef.current?.showModal();
+  }, []);
+  const cerrarLista = () => listaRef.current?.close();
+  useEffect(() => {
+    const d = listaRef.current;
+    if (!d) return;
+    const alCerrar = () => disparadorListaRef.current?.focus();
+    d.addEventListener("close", alCerrar);
+    return () => d.removeEventListener("close", alCerrar);
+  }, []);
+
   // Al cerrar, devolver el foco al botón que abrió la ventana (accesibilidad)
   useEffect(() => {
     const d = dialogRef.current;
@@ -63,7 +91,7 @@ export function ReservaProvider({
   const actual = opciones[opcion];
 
   return (
-    <ReservaCtx.Provider value={{ abrir }}>
+    <ReservaCtx.Provider value={{ abrir, abrirLista }}>
       {children}
 
       <dialog
@@ -172,9 +200,18 @@ export function ReservaProvider({
                 Enviar comprobante<span className="hidden min-[400px]:inline"> por WhatsApp</span>
               </span>
             </a>
+            <button
+              type="button"
+              onClick={abrirLista}
+              className="mt-1 -mb-2 min-h-11 w-full rounded-lg text-sm font-medium text-navy/75 underline decoration-navy/30 underline-offset-4 transition hover:text-navy"
+            >
+              {workshop.listaEspera.enlaceCorto}
+            </button>
           </div>
         </div>
       </dialog>
+
+      <ListaEspera ref={listaRef} telefono={telefono} onCerrar={cerrarLista} />
     </ReservaCtx.Provider>
   );
 }
@@ -244,6 +281,16 @@ export function BotonReservar({
   const ctx = useContext(ReservaCtx);
   return (
     <button type="button" aria-haspopup="dialog" onClick={() => ctx?.abrir(opcion)} className={className}>
+      {children}
+    </button>
+  );
+}
+
+/** Enlace discreto que abre la lista de espera */
+export function BotonListaEspera({ className, children }: { className?: string; children: React.ReactNode }) {
+  const ctx = useContext(ReservaCtx);
+  return (
+    <button type="button" onClick={() => ctx?.abrirLista()} className={className}>
       {children}
     </button>
   );

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { workshop } from "@/content/workshop";
 import { asset } from "@/lib/asset";
-import { enlaceWhatsApp, rellenar } from "@/lib/whatsapp";
+import { enlaceWhatsApp, limpiarTelefono, rellenar } from "@/lib/whatsapp";
 import { BotonReservar, ReservaProvider, type Opcion, type OpcionReserva } from "@/components/Reserva";
 import { CuentaRegresiva } from "@/components/CuentaRegresiva";
 import { Inclinar } from "@/components/Inclinar";
@@ -92,6 +92,7 @@ export default function Home() {
       opciones={opciones}
       metodos={workshop.pago.metodos.map((m) => ({ ...m, datos: [...m.datos] }))}
       notaBolivares={workshop.pago.notaBolivares}
+      telefono={limpiarTelefono(telefono)}
     >
       {/* Enlace oculto para quien navega con teclado: aparece al presionar Tab */}
       <a

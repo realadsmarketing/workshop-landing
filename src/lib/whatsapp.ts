@@ -1,6 +1,6 @@
 /**
  * Arma el enlace de WhatsApp (wa.me) de forma segura.
- * Se ejecuta al construir la página (en el "servidor"), no en el navegador.
+ * Se usa al construir la página y también en el navegador (lista de espera).
  */
 
 const MAX_MENSAJE = 1000;

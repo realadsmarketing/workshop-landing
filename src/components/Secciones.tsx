@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { workshop } from "@/content/workshop";
 import { asset } from "@/lib/asset";
-import { BotonReservar } from "./Reserva";
+import { BotonListaEspera, BotonReservar } from "./Reserva";
 import { CuentaRegresiva } from "./CuentaRegresiva";
 import {
   AcompanamientoIcon,
@@ -395,6 +395,11 @@ export function Cierre({ precio }: { precio: React.ReactNode }) {
           <BotonReservar opcion="mitad" className="btn btn-vidrio">
             Reservar con el 50%
           </BotonReservar>
+        </div>
+        <div data-revelar style={d(350)} className="mt-4">
+          <BotonListaEspera className="min-h-11 rounded-lg px-2 text-sm font-medium text-white/80 underline decoration-white/40 underline-offset-4 transition hover:text-white focus-visible:outline-3 focus-visible:outline-white">
+            {workshop.listaEspera.enlace}
+          </BotonListaEspera>
         </div>
         <CuentaRegresiva inicioISO={workshop.fechas.inicioISO} className="mx-auto mt-10 max-w-sm" />
       </div>

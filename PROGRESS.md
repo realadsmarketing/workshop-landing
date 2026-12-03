@@ -64,6 +64,14 @@
 - Enlace "Saltar al contenido" (aparece al presionar Tab).
 - Probado en 14 tamaños (280 px a 1920 px, incluso teléfono acostado): sin desborde de lado, sin letras < 12 px, toques ≥ 44 px, sin errores. Teclado: Tab recorre todo con anillo visible, Esc cierra la reserva y el foco vuelve al botón, preguntas abren con Enter.
 
+### Lista de espera (pedido después de la Fase 3)
+- Enlace discreto "¿Aún no puedes pagar? Anótate en la lista de espera" debajo de los botones del Cierre y dentro de la ventana de reserva (versión corta).
+- Abre un formulario corto (`src/components/ListaEspera.tsx`): nombre + "¿Qué te detiene hoy?" (El pago / El horario / Quiero más información / Otro motivo).
+- Validación: nombre de 2 a 60 caracteres, solo letras (con acentos), sin código ni caracteres invisibles; mensajes de error claros y el foco va al campo con error.
+- Al enviar abre WhatsApp con el mensaje listo (nombre y motivo) para anotar a la persona y hacerle seguimiento. Si WhatsApp no se abre, hay un botón "Abrir WhatsApp".
+- Textos editables en `workshop.listaEspera`.
+- El otro 50% mantiene la fecha (antes del inicio, 15 de dic.); el usuario lo gestiona con seguimiento.
+
 ## Falta
 - Fase 4: imagen y textos para compartir en redes (Open Graph), velocidad (Lighthouse).
 - Fase 5: dominio propio (opcional) y prueba real de reserva.
@@ -88,7 +96,7 @@
 - [x] Número de WhatsApp: 584147867379.
 - [x] Fechas: 15 y 16 de diciembre, 2 horas cada día, hora de Venezuela.
 - [x] Hora, precio, datos de pago, modalidad (Zoom), título aprobado, fotos.
-- [ ] Confirmar fecha límite del otro 50% (supuesto: antes del inicio, 15 de dic).
+- [x] Fecha límite del otro 50%: se mantiene "antes del inicio (15 de dic.)"; el usuario hace el seguimiento.
 - [x] Nombres, roles, Instagram, contenido de aprendizaje, bonos, para quién es.
 - [x] Enlace de Zoom por WhatsApp al confirmar pago (confirmado).
 - [x] Testimonios y caso de éxito (sin nombres). Grabación 72 h confirmada.
