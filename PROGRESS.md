@@ -44,8 +44,8 @@
 - Nombre "Andrea Isabella López" (más reconocible). Orden igual a la foto: Ana Bello (izq.), Andrea Isabella López (der.).
 - Fotos individuales redondas de cada una (`public/fotos/ana-bello.webp`, `andrea-isabella-lopez.webp`).
 - Dato "+200 asesores inmobiliarios formados" y frase de casos de éxito.
-- Pregunta "¿Queda grabado?" → No, 100% en vivo; por eso incluyen la comunidad.
-- **Barra de botones en celular** debajo del encabezado (Para ti · Aprenderás · Incluye · Equipo · Dudas): marca la sección activa y se desliza sola (`MenuSecciones.tsx`). En escritorio, el menú de arriba también marca la sección.
+- Pregunta "¿Queda grabado?" → (cambiado después: sí, 72 horas; ver "Resultados y grabación").
+- **Barra de botones en celular** debajo del encabezado (Para ti · Aprenderás · Incluye · Equipo · Resultados · Dudas): marca la sección activa y se desliza sola (`MenuSecciones.tsx`). En escritorio, el menú de arriba también marca la sección.
 - Tarjetas más compactas en celular (ícono al lado del texto).
 
 ### Resultados y grabación
@@ -82,5 +82,5 @@
 - [x] Hora, precio, datos de pago, modalidad (Zoom), título aprobado, fotos.
 - [ ] Confirmar fecha límite del otro 50% (supuesto: antes del inicio, 15 de dic).
 - [x] Nombres, roles, Instagram, contenido de aprendizaje, bonos, para quién es.
-- [x] Enlace de Zoom por WhatsApp al confirmar pago (confirmado). No queda grabado.
+- [x] Enlace de Zoom por WhatsApp al confirmar pago (confirmado).
 - [x] Testimonios y caso de éxito (sin nombres). Grabación 72 h confirmada.
