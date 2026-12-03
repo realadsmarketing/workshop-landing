@@ -140,12 +140,14 @@ export function ReservaProvider({
                       </div>
                       <dl className="divide-y divide-navy/5">
                         {m.datos.map((d) => (
-                          <div key={d.etiqueta} className="flex items-center justify-between gap-3 py-1 pr-1 pl-4">
-                            <div className="min-w-0">
-                              <dt className="text-xs text-navy/70">{d.etiqueta}</dt>
-                              <dd className="truncate font-medium text-navy">{d.valor}</dd>
-                            </div>
-                            <BotonCopiar valor={d.copiar ?? d.valor} etiqueta={`${m.nombre}: ${d.etiqueta}`} />
+                          <div key={d.etiqueta} className="relative py-1 pr-14 pl-4 min-[400px]:pr-28">
+                            <dt className="text-xs text-navy/70">{d.etiqueta}</dt>
+                            <dd className="font-medium [overflow-wrap:anywhere] text-navy">
+                              {d.valor}
+                              <span className="absolute top-1/2 right-1 -translate-y-1/2">
+                                <BotonCopiar valor={d.copiar ?? d.valor} etiqueta={`${m.nombre}: ${d.etiqueta}`} />
+                              </span>
+                            </dd>
                           </div>
                         ))}
                       </dl>
@@ -217,11 +219,12 @@ function BotonCopiar({ valor, etiqueta }: { valor: string; etiqueta: string }) {
     <button
       type="button"
       onClick={copiar}
-      className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-navy transition hover:bg-navy/5"
-      aria-label={copiado ? `${etiqueta} copiado` : `Copiar ${etiqueta}`}
+      className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-navy transition hover:bg-navy/5"
+      aria-label={`Copiar ${etiqueta}`}
     >
       {copiado ? <CheckIcon className="size-4 text-green-700" /> : <CopyIcon className="size-4" />}
-      <span aria-live="polite">{copiado ? "Copiado" : "Copiar"}</span>
+      <span aria-hidden="true" className="hidden min-[400px]:inline">{copiado ? "Copiado" : "Copiar"}</span>
+      <span className="sr-only" aria-live="polite">{copiado ? `${etiqueta} copiado` : ""}</span>
     </button>
   );
 }

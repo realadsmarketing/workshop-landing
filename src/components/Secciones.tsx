@@ -116,7 +116,7 @@ export function Aprenderas() {
             >
               <span
                 aria-hidden="true"
-                className="w-11 shrink-0 font-display text-3xl leading-none font-extrabold text-red/25 transition group-hover:text-red-strong"
+                className="w-11 shrink-0 font-display text-3xl leading-none font-extrabold text-red/70 transition group-hover:text-red-strong"
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -268,7 +268,8 @@ export function Resultados() {
         {/* Comentarios: en celular se deslizan de lado; en pantallas grandes, cuadrícula */}
         <ul
           data-revelar
-          className="sin-barra -mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4"
+          tabIndex={0}
+          className="sin-barra -mx-4 mt-10 flex snap-x rounded-2xl focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-navy sm:rounded-none snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4"
           aria-label="Comentarios de clientes"
         >
           {s.comentarios.map((q) => (

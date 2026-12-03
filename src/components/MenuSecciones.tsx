@@ -83,7 +83,7 @@ export function MenuSecciones({ items, variante }: { items: readonly Item[]; var
               aria-current={activo === m.id ? "true" : undefined}
               className={`relative inline-flex h-8 items-center rounded-full border px-3 text-xs after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[""] font-semibold whitespace-nowrap transition duration-300 ${
                 activo === m.id
-                  ? "border-red bg-red text-white shadow-md shadow-red/30"
+                  ? "border-red-strong bg-red-strong text-white shadow-md shadow-red/30"
                   : "border-white/15 bg-white/[0.07] text-white/80 active:bg-white/20"
               }`}
             >

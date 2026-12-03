@@ -55,7 +55,7 @@ export function CuentaRegresiva({ inicioISO, className = "" }: { inicioISO: stri
             <span className="block font-display text-2xl font-extrabold text-white tabular-nums">
               {valor === undefined ? "--" : String(valor).padStart(2, "0")}
             </span>
-            <span className="block text-[0.6875rem] font-medium text-white/70 uppercase">{etiqueta}</span>
+            <span className="block text-xs font-medium text-white/75 uppercase">{etiqueta}</span>
           </div>
         ))}
       </div>

@@ -1,6 +1,6 @@
 # Progreso del proyecto
 
-**Fase actual:** Fase 2 cerrada ✅ (todas las secciones) — siguiente: Fase 3 (accesibilidad y revisión en celulares)
+**Fase actual:** Fase 3 cerrada ✅ (accesibilidad y celulares) — siguiente: Fase 4 (Open Graph y velocidad)
 
 ## Hecho
 ### Fase 0
@@ -55,8 +55,16 @@
 - **La clase queda grabada**: acceso 72 horas + acompañamiento. Nuevo beneficio "Grabación por 72 horas" y FAQ actualizada.
 - Botón "Resultados" en la barra de navegación (celular y escritorio).
 
+### Fase 3
+- Revisión automática con axe-core (WCAG 2.1 AA): **0 problemas** en celular y escritorio, con y sin la ventana de reserva abierta.
+- Corregido: contraste de "Cupos limitados", etiqueta "Cupos" flotante y botón activo del menú (rojo `#D10439`); números de "Aprenderás" más visibles.
+- Ventana de reserva: estructura correcta de la lista de datos; en celulares pequeños los datos de pago ya no se cortan con "…" (el botón Copiar muestra solo el ícono por debajo de 400 px y avisa "copiado" al lector de pantalla).
+- Carrusel de comentarios se puede mover con el teclado.
+- Etiquetas de la cuenta regresiva a 12 px (antes 11).
+- Enlace "Saltar al contenido" (aparece al presionar Tab).
+- Probado en 14 tamaños (280 px a 1920 px, incluso teléfono acostado): sin desborde de lado, sin letras < 12 px, toques ≥ 44 px, sin errores. Teclado: Tab recorre todo con anillo visible, Esc cierra la reserva y el foco vuelve al botón, preguntas abren con Enter.
+
 ## Falta
-- Fase 3: revisión de accesibilidad (contraste, lector de pantalla, teclado) y pruebas en más tamaños.
 - Fase 4: imagen y textos para compartir en redes (Open Graph), velocidad (Lighthouse).
 - Fase 5: dominio propio (opcional) y prueba real de reserva.
 

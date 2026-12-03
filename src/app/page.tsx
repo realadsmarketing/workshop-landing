@@ -76,7 +76,7 @@ function Precio({ className = "" }: { className?: string }) {
         <span className="sr-only">Ahora </span>
         {dolares(precioUSD)}
       </span>
-      <span className="latido rounded-full bg-red px-3 py-1 text-xs font-bold tracking-wide text-white uppercase">
+      <span className="latido rounded-full bg-red-strong px-3 py-1 text-xs font-bold tracking-wide text-white uppercase">
         {ofertaTexto}
       </span>
     </div>
@@ -93,6 +93,14 @@ export default function Home() {
       metodos={workshop.pago.metodos.map((m) => ({ ...m, datos: [...m.datos] }))}
       notaBolivares={workshop.pago.notaBolivares}
     >
+      {/* Enlace oculto para quien navega con teclado: aparece al presionar Tab */}
+      <a
+        href="#inicio"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-navy focus:outline-3 focus:outline-red-strong"
+      >
+        Saltar al contenido
+      </a>
+
       {/* ---------------- Encabezado (vidrio) ---------------- */}
       <header className="fixed inset-x-0 top-0 z-30 border-b border-white/10 bg-navy-dark/85 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:h-20">
@@ -108,7 +116,7 @@ export default function Home() {
         <MenuSecciones items={workshop.menu} variante="movil" />
       </header>
 
-      <main id="inicio">
+      <main id="inicio" tabIndex={-1} className="outline-none">
         {/* ---------------- Hero ---------------- */}
         <section className="hero-fondo relative isolate overflow-hidden text-white" aria-labelledby="titulo-principal">
           {/* Fondo: rejilla + luces de colores en movimiento */}
@@ -233,7 +241,7 @@ export default function Home() {
                 </span>
                 {workshop.modalidad}
               </div>
-              <div className="flotar-2 absolute top-1/3 -right-3 rounded-2xl bg-red px-3 py-2 text-sm font-bold shadow-lg shadow-red/30 sm:-right-8">
+              <div className="flotar-2 absolute top-1/3 -right-3 rounded-2xl bg-red-strong px-3 py-2 text-sm font-bold shadow-lg shadow-red/30 sm:-right-8">
                 {workshop.cupos}
               </div>
             </div>
