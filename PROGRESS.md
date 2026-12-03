@@ -1,6 +1,6 @@
 # Progreso del proyecto
 
-**Fase actual:** Fase 4 cerrada ✅ (compartir y velocidad) — siguiente: Fase 5 (prueba final de reserva y dominio opcional)
+**Fase actual:** Fase 5 — revisión técnica lista ✅; falta la prueba real en tu teléfono
 
 ## Hecho
 ### Fase 0
@@ -79,8 +79,21 @@
 - Lighthouse (local, sin compresión): celular 75 → **98**; escritorio **100**. Accesibilidad, buenas prácticas y SEO: 100.
 - Si cambias la URL (dominio propio), edita `workshop.compartir.url`.
 
+### Fase 5
+- Dominio: se queda la dirección gratis de GitHub (decisión del usuario). Si algún día cambia, editar `workshop.compartir.url`.
+- Revisión final automática: 0 anclas rotas, 0 archivos faltantes, enlaces de Instagram correctos, página 404 presente, ningún secreto en el repositorio.
+- Mensajes de WhatsApp revisados: pago completo ($9,99), 50% ($5, saldo $4,99), lista de espera (nombre + motivo) y consulta general. Todos van al 584147867379.
+- Pendiente: prueba real desde un teléfono (ver lista en el chat).
+
+## Cómo cambiar textos tú misma (sin programar)
+1. Entra a https://github.com/realadsmarketing/workshop-landing/blob/main/src/content/workshop.ts
+2. Toca el lápiz ✏️ (Edit this file).
+3. Cambia solo el texto que está entre comillas "…". No borres comillas, comas ni llaves.
+4. Toca "Commit changes…" y luego "Commit changes" otra vez.
+5. Espera 1 a 2 minutos y recarga la página: se publica sola. Si algo sale mal, en la pestaña "Actions" verás una ❌ y la versión anterior sigue en línea.
+
 ## Falta
-- Fase 5: dominio propio (opcional) y prueba real de reserva.
+- Prueba real de reserva, comprobante y lista de espera desde un teléfono (la hace el usuario).
 
 ## Decisiones tomadas
 - Next.js 16 (no 15) porque la 15 traía una dependencia con un aviso de seguridad.
