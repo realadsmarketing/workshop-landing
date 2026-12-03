@@ -1,6 +1,6 @@
 # Progreso del proyecto
 
-**Fase actual:** Fase 5 — revisión técnica lista ✅; falta la prueba real en tu teléfono
+**Estado:** ✅ Proyecto terminado — las 5 fases completas y la prueba real en teléfono confirmada por el usuario.
 
 ## Hecho
 ### Fase 0
@@ -83,7 +83,7 @@
 - Dominio: se queda la dirección gratis de GitHub (decisión del usuario). Si algún día cambia, editar `workshop.compartir.url`.
 - Revisión final automática: 0 anclas rotas, 0 archivos faltantes, enlaces de Instagram correctos, página 404 presente, ningún secreto en el repositorio.
 - Mensajes de WhatsApp revisados: pago completo ($9,99), 50% ($5, saldo $4,99), lista de espera (nombre + motivo) y consulta general. Todos van al 584147867379.
-- Pendiente: prueba real desde un teléfono (ver lista en el chat).
+- Prueba real desde un teléfono: ✅ confirmada por el usuario (reserva, 50%, lista de espera y tarjeta al compartir).
 
 ## Cómo cambiar textos tú misma (sin programar)
 1. Entra a https://github.com/realadsmarketing/workshop-landing/blob/main/src/content/workshop.ts
@@ -93,7 +93,7 @@
 5. Espera 1 a 2 minutos y recarga la página: se publica sola. Si algo sale mal, en la pestaña "Actions" verás una ❌ y la versión anterior sigue en línea.
 
 ## Falta
-- Prueba real de reserva, comprobante y lista de espera desde un teléfono (la hace el usuario).
+- Nada obligatorio. Ideas opcionales: después del 16 de dic., cambiar la reserva por "Anótate para la próxima edición".
 
 ## Decisiones tomadas
 - Next.js 16 (no 15) porque la 15 traía una dependencia con un aviso de seguridad.
