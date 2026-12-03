@@ -6,6 +6,18 @@
  */
 
 export const workshop = {
+  /** Cómo se ve el enlace al compartirlo (WhatsApp, Facebook, Instagram, X, LinkedIn) */
+  compartir: {
+    /** Dirección pública de la landing (cámbiala si usas un dominio propio) */
+    url: "https://realadsmarketing.github.io/workshop-landing",
+    titulo: "Cierra el año con un sistema para vender más | Workshop Real ADS",
+    descripcion:
+      "Workshop en vivo por Zoom para asesores inmobiliarios: marca personal, contenido estratégico y embudo de ventas. 15 y 16 de diciembre. Reserva tu cupo.",
+    /** Imagen de 1200 × 630 en /public */
+    imagen: "/og.jpg",
+    imagenAlt: "Workshop Cierra el año con un sistema para vender más, 15 y 16 de diciembre, con Ana Bello y Andrea Isabella López",
+  },
+
   /** Nombre corto: se usa en el mensaje de WhatsApp y en la pestaña del navegador */
   nombre: "Cierra el año vendiendo más",
 

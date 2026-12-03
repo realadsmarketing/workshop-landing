@@ -106,7 +106,7 @@ export default function Home() {
       <header className="fixed inset-x-0 top-0 z-30 border-b border-white/10 bg-navy-dark/85 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:h-20">
           <a href="#inicio" aria-label="Real ADS, ir al inicio" className="block rounded-md py-1 focus-visible:outline-3 focus-visible:outline-white">
-            <Image src={asset("/brand/logo-blanco.png")} alt="Real ADS Marketing Inmobiliario" width={600} height={289} priority className="h-9 w-auto lg:h-14" />
+            <Image src={asset("/brand/logo-blanco.webp")} alt="Real ADS Marketing Inmobiliario" width={360} height={173} priority className="h-9 w-auto lg:h-14" />
           </a>
           <MenuSecciones items={workshop.menu} variante="escritorio" />
           <BotonReservar opcion="completo" className="btn btn-primary btn-brillo min-h-11 px-4 text-sm">
@@ -138,8 +138,7 @@ export default function Home() {
 
               <h1
                 id="titulo-principal"
-                className="aparecer mt-3 font-display text-[1.6rem] leading-[1.15] font-extrabold tracking-tight min-[380px]:mt-4 min-[380px]:text-[1.75rem] sm:text-5xl lg:text-[3.5rem]"
-                style={retraso(80)}
+                className="mt-3 font-display text-[1.6rem] leading-[1.15] font-extrabold tracking-tight min-[380px]:mt-4 min-[380px]:text-[1.75rem] sm:text-5xl lg:text-[3.5rem]"
               >
                 <Titulo />
               </h1>

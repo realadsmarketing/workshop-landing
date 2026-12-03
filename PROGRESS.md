@@ -1,6 +1,6 @@
 # Progreso del proyecto
 
-**Fase actual:** Fase 3 cerrada ✅ (accesibilidad y celulares) — siguiente: Fase 4 (Open Graph y velocidad)
+**Fase actual:** Fase 4 cerrada ✅ (compartir y velocidad) — siguiente: Fase 5 (prueba final de reserva y dominio opcional)
 
 ## Hecho
 ### Fase 0
@@ -72,8 +72,14 @@
 - Textos editables en `workshop.listaEspera`.
 - El otro 50% mantiene la fecha (antes del inicio, 15 de dic.); el usuario lo gestiona con seguimiento.
 
+### Fase 4
+- Imagen para compartir `public/og.jpg` (1200 × 630, 105 KB): logo, título, fechas, horario, "Cupos limitados" y foto del equipo. Sin precio a propósito (si cambia la oferta, la imagen no queda desactualizada).
+- Textos para compartir en `workshop.compartir` (título, descripción, URL pública, imagen). Etiquetas Open Graph y Twitter, URL canónica, color de la barra del navegador (`theme-color`), ícono para iPhone (`apple-icon.png`).
+- Velocidad: el título principal ya no aparece con animación (retrasaba la medición), logo en WebP (71 KB → 19 KB), ícono más liviano.
+- Lighthouse (local, sin compresión): celular 75 → **98**; escritorio **100**. Accesibilidad, buenas prácticas y SEO: 100.
+- Si cambias la URL (dominio propio), edita `workshop.compartir.url`.
+
 ## Falta
-- Fase 4: imagen y textos para compartir en redes (Open Graph), velocidad (Lighthouse).
 - Fase 5: dominio propio (opcional) y prueba real de reserva.
 
 ## Decisiones tomadas

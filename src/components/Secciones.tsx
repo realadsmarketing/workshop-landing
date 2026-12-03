@@ -288,7 +288,7 @@ export function Resultados() {
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-center text-xs text-navy/60 sm:hidden" aria-hidden="true">
+        <p className="mt-2 text-center text-xs text-navy/70 sm:hidden" aria-hidden="true">
           Desliza para ver más →
         </p>
 
@@ -416,7 +416,7 @@ export function Pie({ whatsappHref }: { whatsappHref: string }) {
   return (
     <footer className="bg-navy-dark py-12 text-white">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 text-center sm:px-6 md:flex-row md:justify-between md:text-left">
-        <Image src={asset("/brand/logo-blanco.png")} alt="Real ADS Marketing Inmobiliario" width={600} height={289} className="h-14 w-auto" />
+        <Image src={asset("/brand/logo-blanco.webp")} alt="Real ADS Marketing Inmobiliario" width={360} height={173} className="h-14 w-auto" />
         <ul className="flex flex-wrap justify-center gap-x-5 gap-y-3" aria-label="Instagram">
           {redes.map((r) => (
             <li key={r.usuario}>
