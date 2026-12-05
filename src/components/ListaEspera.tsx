@@ -7,6 +7,9 @@ import { CheckIcon, CloseIcon, WhatsAppIcon } from "./icons";
 
 const L = workshop.listaEspera;
 
+/** Solo se acepta un enlace de invitación de WhatsApp (evita enlaces raros por error de tipeo) */
+const GRUPO = /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]{10,40}$/.test(L.grupo) ? L.grupo : null;
+
 /** Letras (con acentos y ñ), espacios, punto, apóstrofo y guion. De 2 a 60 caracteres. */
 const NOMBRE_VALIDO = /^\p{L}[\p{L}\p{M} .'-]{1,59}$/u;
 
@@ -116,10 +119,19 @@ export const ListaEspera = forwardRef<HTMLDialogElement, Props>(function ListaEs
                 <CheckIcon className="size-7" />
               </span>
               <p className="mt-4 font-semibold text-navy">{L.listo}</p>
-              <p className="mt-2 text-sm text-navy/70">¿No se abrió WhatsApp?</p>
-              <a href={enlace} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp mt-4 w-full">
-                <WhatsAppIcon className="size-6" />
-                Abrir WhatsApp
+              {GRUPO && (
+                <a href={GRUPO} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp mt-5 w-full">
+                  <WhatsAppIcon className="size-6" />
+                  {L.grupoBoton}
+                </a>
+              )}
+              <a
+                href={enlace}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-navy/75 underline decoration-navy/30 underline-offset-4 hover:text-navy"
+              >
+                ¿No se abrió el chat? Toca aquí
               </a>
             </div>
           ) : (

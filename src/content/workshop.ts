@@ -111,7 +111,10 @@ export const workshop = {
     pregunta: "¿Qué te detiene hoy?",
     motivos: ["El pago", "El horario", "Quiero más información", "Otro motivo"],
     boton: "Anotarme por WhatsApp",
-    listo: "¡Casi listo! Envía el mensaje que se abrió en WhatsApp para quedar en la lista.",
+    /** Grupo de WhatsApp de la lista de espera (se muestra después de anotarse) */
+    grupo: "https://chat.whatsapp.com/L8vzVVOdShr8gvr7O0VF5J",
+    grupoBoton: "Únete al grupo",
+    listo: "¡Casi listo! Envía el mensaje que se abrió en WhatsApp y únete al grupo para enterarte primero de todo.",
     /** {nombre}, {fechas}, {persona} y {motivo} se reemplazan */
     mensaje:
       'Hola, quiero anotarme en la lista de espera del workshop "{nombre}" ({fechas}).\nMi nombre es: {persona}\nLo que me detiene hoy: {motivo}',
