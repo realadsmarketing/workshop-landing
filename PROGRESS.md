@@ -97,7 +97,10 @@
 
 ## Publicidad (nuevo, en curso)
 - Plan, ganchos y textos en `docs/PUBLICIDAD.md`. Presupuesto de $5 a $10 por día, ambos públicos, con Píxel de Meta.
-- Siguiente: el usuario elige los ganchos → diseño de carrusel + 3 anuncios + historias → Píxel (variable `META_PIXEL_ID`).
+- Ganchos aprobados (recomendación: 1, 3 y 5; 2 para urgencia).
+- ✅ 14 piezas en `publicidad/piezas/` (carrusel de 7 + anuncios A, B y C en feed e historia + historia D), generadas con `publicidad/generar.js`.
+- ✅ 4 guiones de videos cortos en `docs/GUIONES.md`.
+- Siguiente: Píxel de Meta (variable `META_PIXEL_ID`) y lanzar la campaña.
 - Pendiente del usuario: enlace del grupo de WhatsApp de la lista de espera.
 
 ## Decisiones tomadas

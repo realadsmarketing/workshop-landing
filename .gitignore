@@ -42,3 +42,4 @@ next-env.d.ts
 
 # Permitir el ejemplo de variables (no contiene secretos)
 !.env.example
+publicidad/_pieza.html

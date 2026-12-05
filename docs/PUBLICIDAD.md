@@ -46,3 +46,15 @@
 ## Medición
 - Enlaces con UTM por pieza: `?utm_source=meta&utm_medium=paid&utm_campaign=workshop-dic&utm_content=<pieza>`.
 - Píxel de Meta: `PageView` al entrar; `Lead` en los botones "Enviar comprobante" y en la lista de espera. El ID va en la variable de GitHub Actions `META_PIXEL_ID`.
+
+## Piezas listas (`publicidad/piezas/`)
+| Archivo | Uso | Enlace para el anuncio (con UTM) |
+|---|---|---|
+| carrusel-1 … carrusel-7 | Carrusel en el feed (1080 × 1350) | `https://realadsmarketing.github.io/workshop-landing/?utm_source=meta&utm_medium=paid&utm_campaign=workshop-dic&utm_content=carrusel` |
+| anuncio-A-feed / anuncio-A-historia | Gancho 1: "nadie te escribe" | `…&utm_content=anuncio-a` |
+| anuncio-B-feed / anuncio-B-historia | Gancho 3: "te falta un sistema" | `…&utm_content=anuncio-b` |
+| anuncio-C-feed / anuncio-C-historia | Gancho 5: "$9,99" | `…&utm_content=anuncio-c` |
+| historia-D-urgencia | Gancho 2: urgencia (12 al 14 de dic.) | `…&utm_content=historia-d` |
+
+Para cambiar un texto: edita `publicidad/generar.js` y corre `node publicidad/generar.js` (o pídeselo a Claude).
+Guiones para videos: `docs/GUIONES.md`.
