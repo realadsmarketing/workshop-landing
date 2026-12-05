@@ -95,6 +95,11 @@
 ## Falta
 - Nada obligatorio. Ideas opcionales: después del 16 de dic., cambiar la reserva por "Anótate para la próxima edición".
 
+## Publicidad (nuevo, en curso)
+- Plan, ganchos y textos en `docs/PUBLICIDAD.md`. Presupuesto de $5 a $10 por día, ambos públicos, con Píxel de Meta.
+- Siguiente: el usuario elige los ganchos → diseño de carrusel + 3 anuncios + historias → Píxel (variable `META_PIXEL_ID`).
+- Pendiente del usuario: enlace del grupo de WhatsApp de la lista de espera.
+
 ## Decisiones tomadas
 - Next.js 16 (no 15) porque la 15 traía una dependencia con un aviso de seguridad.
 - Carpeta `src/` para el código; App Router.
