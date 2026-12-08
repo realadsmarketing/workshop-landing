@@ -82,7 +82,7 @@
 ### Fase 5
 - Dominio: se queda la dirección gratis de GitHub (decisión del usuario). Si algún día cambia, editar `workshop.compartir.url`.
 - Revisión final automática: 0 anclas rotas, 0 archivos faltantes, enlaces de Instagram correctos, página 404 presente, ningún secreto en el repositorio.
-- Mensajes de WhatsApp revisados: pago completo ($9,99), 50% ($5, saldo $4,99), lista de espera (nombre + motivo) y consulta general. Todos van al 584147867379.
+- Mensajes de WhatsApp revisados: pago completo ($9,99), 50% ($5, saldo $4,99), lista de espera (nombre + motivo) y consulta general. Todos van al 584165810101 (cambiado el 8 de dic.; antes 584147867379).
 - Prueba real desde un teléfono: ✅ confirmada por el usuario (reserva, 50%, lista de espera y tarjeta al compartir).
 
 ## Cómo cambiar textos tú misma (sin programar)
@@ -120,7 +120,7 @@
 - [x] Cuenta de GitHub y repositorio creado.
 - [x] Activar GitHub Pages con fuente "GitHub Actions".
 - [x] Logo real.
-- [x] Número de WhatsApp: 584147867379.
+- [x] Número de WhatsApp: 584165810101 (desde el 8 de dic.). El 0414-786-7379 sigue siendo solo el teléfono de Pago Móvil.
 - [x] Fechas: 15 y 16 de diciembre, 2 horas cada día, hora de Venezuela.
 - [x] Hora, precio, datos de pago, modalidad (Zoom), título aprobado, fotos.
 - [x] Fecha límite del otro 50%: se mantiene "antes del inicio (15 de dic.)"; el usuario hace el seguimiento.

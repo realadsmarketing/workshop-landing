@@ -48,7 +48,7 @@ export const workshop = {
   modalidad: "En vivo por Zoom",
 
   /** Número de WhatsApp Business: formato internacional, solo números, sin "+" */
-  whatsapp: "584147867379",
+  whatsapp: "584165810101",
 
   fotos: {
     hero: { src: "/fotos/equipo-sonriendo.webp", ancho: 800, alto: 1000 },
@@ -112,7 +112,7 @@ export const workshop = {
     motivos: ["El pago", "El horario", "Quiero más información", "Otro motivo"],
     boton: "Anotarme por WhatsApp",
     /** Grupo de WhatsApp de la lista de espera (se muestra después de anotarse) */
-    grupo: "https://chat.whatsapp.com/L8vzVVOdShr8gvr7O0VF5J",
+    grupo: "https://chat.whatsapp.com/Dq6xeiM7YHAGolI0lHa4zs",
     grupoBoton: "Únete al grupo",
     listo: "¡Casi listo! Envía el mensaje que se abrió en WhatsApp y únete al grupo para enterarte primero de todo.",
     /** {nombre}, {fechas}, {persona} y {motivo} se reemplazan */
