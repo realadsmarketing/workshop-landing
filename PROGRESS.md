@@ -100,6 +100,7 @@
 - Ganchos aprobados (recomendación: 1, 3 y 5; 2 para urgencia).
 - ✅ 14 piezas en `publicidad/piezas/` (carrusel de 7 + anuncios A, B y C en feed e historia + historia D), generadas con `publicidad/generar.js`.
 - ✅ 4 guiones de videos cortos en `docs/GUIONES.md`.
+- ✅ QR para la presentación del 11 de dic.: `publicidad/qr/` (QR suelto PNG 2000 px + SVG, y lámina 1920 × 1080). Lleva `utm_source=presentacion`. Probado con un lector de QR, también reducido.
 - Siguiente: Píxel de Meta (variable `META_PIXEL_ID`) y lanzar la campaña.
 - ✅ Grupo de WhatsApp de la lista de espera: botón "Únete al grupo" en la pantalla de confirmación (`workshop.listaEspera.grupo`, solo acepta enlaces chat.whatsapp.com). Se quitó la parte de rastreo del enlace.
 
