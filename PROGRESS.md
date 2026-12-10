@@ -104,6 +104,13 @@
 - Siguiente: Píxel de Meta (variable `META_PIXEL_ID`) y lanzar la campaña.
 - ✅ Grupo de WhatsApp de la lista de espera: botón "Únete al grupo" en la pantalla de confirmación (`workshop.listaEspera.grupo`, solo acepta enlaces chat.whatsapp.com). Se quitó la parte de rastreo del enlace.
 
+## Farro Experience 2026 (presentación del 11 de dic.)
+- `presentacion/Real ADS - Farro Experience 2026.pptx`: 32 láminas (Andrea 1–12, Ana 13–30, workshop 31, cierre 32), con notas del orador, transiciones y entradas automáticas. Respaldo en PDF.
+- Generada con `presentacion/fuente/generar-presentacion.js` (pptxgenjs) + `animar.py`; recursos en `presentacion/assets/`.
+- Guías publicadas en la landing: `public/guias/guia-sistema-atraccion-ventas.pdf` (Andrea, la envió el usuario) y `public/guias/guia-tu-2027-con-estrategia.pdf` (Ana, redactada a partir de la estructura del guion; fuente HTML en `presentacion/fuente/guia-ana.html`).
+- QR: guía de Andrea, guía de Ana, workshop (utm_source=presentacion) e Instagram @realads.ve. Todos verificados con un lector de QR.
+- Pendiente de confirmar: el nombre del workshop en el guion de Ana ("Empieza el año facturando…") frente al de la landing; "única agencia" (guía de Andrea) frente a "primera agencia" (landing).
+
 ## Decisiones tomadas
 - Next.js 16 (no 15) porque la 15 traía una dependencia con un aviso de seguridad.
 - Carpeta `src/` para el código; App Router.
