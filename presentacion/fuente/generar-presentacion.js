@@ -86,6 +86,11 @@ async function icono(Comp, color = "#FFFFFF", size = 512) {
     texto(s, pie, { x: x - 0.4, y: y + d + 0.22, w: d + 0.8, h: 0.45, align: "center", fontFace: TIT, bold: true, fontSize: 22 });
     if (sub) texto(s, sub, { x: x - 0.4, y: y + d + 0.68, w: d + 0.8, h: 0.4, align: "center", fontSize: 15, color: C.muted });
   };
+  const logoFarro = (s, x, y, w) => {
+    const h = w / 1.5;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color: "E9EDFA" }, line: { color: "E9EDFA", width: 0 } });
+    s.addImage({ path: img("logo-farro.png"), x: x + 0.06, y: y + 0.04, w: w - 0.12, h: h - 0.08 });
+  };
   const enunciado = (s, lineas, o = {}) => {
     // lineas: [{t, rosa}]
     texto(s, lineas.map((l, i) => ({ text: l.t, options: { color: l.rosa ? C.pink : C.white, breakLine: i < lineas.length - 1 } })),
@@ -96,10 +101,12 @@ async function icono(Comp, color = "#FFFFFF", size = 512) {
 
   // 1 · Portada
   let s = nueva("foto-p1.jpg", "Apertura");
-  s.addImage({ path: img("logo-blanco.png"), x: M, y: 0.6, w: 2.0, h: 0.96 });
+  s.addImage({ path: img("logo-blanco.png"), x: M, y: 0.62, w: 2.0, h: 0.96 });
+  s.addShape(pres.shapes.LINE, { x: 3.05, y: 0.7, w: 0, h: 0.8, line: { color: C.white, transparency: 60, width: 1 } });
+  logoFarro(s, 3.3, 0.55, 1.65);
   etiqueta(s, "Farro Experience 2026", M, 2.35);
-  texto(s, [{ text: "Menos suerte,", options: { breakLine: true } }, { text: "más estructura", options: { color: C.pink } }],
-    { x: M, y: 2.75, w: 6.2, h: 1.9, fontFace: TIT, bold: true, fontSize: 54, lineSpacingMultiple: 1.0 });
+  texto(s, [{ text: "MENOS SUERTE,", options: { breakLine: true } }, { text: "MÁS ESTRUCTURA", options: { color: C.pink } }],
+    { x: M, y: 2.75, w: 6.6, h: 1.8, fontFace: TIT, bold: true, fontSize: 46, lineSpacingMultiple: 1.0 });
   texto(s, "Tus redes sociales como un imán para atraer clientes potenciales.", { x: M, y: 4.85, w: 5.2, h: 0.8, fontSize: 20, color: C.muted });
   texto(s, [{ text: "Andrea Isabella López  ·  Ana Bello", options: { bold: true, breakLine: true } }, { text: "Real ADS · Marketing inmobiliario", options: { color: C.dim, fontSize: 15 } }],
     { x: M, y: 6.15, w: 7, h: 0.8, fontSize: 19 });
@@ -280,9 +287,9 @@ async function icono(Comp, color = "#FFFFFF", size = 512) {
   // 13 · Ana
   s = nueva("foto-p11.jpg", "Ana Bello");
   etiqueta(s, "Ana Bello  ·  Socia de Real ADS", M, 2.15);
-  texto(s, [{ text: "Vamos por", options: { breakLine: true } }, { text: "tu 2027", options: { color: C.pink } }],
-    { x: M, y: 2.6, w: 6.5, h: 2.3, fontFace: TIT, bold: true, fontSize: 72, lineSpacingMultiple: 1.0 });
-  texto(s, "Planificación, proyección y organización. Primero te conoces, después construyes el plan.", { x: M, y: 5.05, w: 5.6, h: 1.0, fontSize: 19, color: C.muted });
+  texto(s, [{ text: "VAMOS POR", options: { breakLine: true } }, { text: "TU 2027", options: { color: C.pink } }],
+    { x: M, y: 2.5, w: 6.6, h: 2.9, fontFace: "Anton", fontSize: 104, lineSpacingMultiple: 0.92 });
+  texto(s, "Planificación, proyección y organización. Primero te conoces, después construyes el plan.", { x: M, y: 5.85, w: 5.6, h: 1.0, fontSize: 19, color: C.muted });
   s.addNotes("GANCHO (0:00 a 0:35). [Sube con energía. Sonríe. Haz una pausa antes de hablar.] 'Buenas tardes, Farro. Soy Ana Bello, socia de Andrea en Real ADS, y antes de empezar quiero hacerles una pregunta.'");
 
   // 14 · Mano arriba
@@ -462,8 +469,8 @@ async function icono(Comp, color = "#FFFFFF", size = 512) {
   s = nueva("bg-b.jpg", "Ana Bello");
   etiqueta(s, "04 · Crea contenido");
   titulo(s, "Con criterio, crear es anticiparse");
-  s.addImage({ path: img("margi-junio.jpg"), x: M, y: 2.15, w: 2.95, h: 3.15, sizing: { type: "cover", w: 2.95, h: 3.15 } });
-  s.addImage({ path: img("margi-noviembre.jpg"), x: 4.75, y: 2.15, w: 2.95, h: 3.15, sizing: { type: "cover", w: 2.95, h: 3.15 } });
+  s.addImage({ path: img("margi-junio.jpg"), x: M, y: 2.3, w: 2.95, h: 2.95 * 892 / 944 });
+  s.addImage({ path: img("margi-noviembre.jpg"), x: 4.75, y: 2.3, w: 2.95, h: 2.95 });
   texto(s, "4 DE JUNIO", { x: M, y: 5.45, w: 2.95, h: 0.35, fontSize: 15, bold: true, color: C.pink, charSpacing: 3 });
   texto(s, "Entrevista: qué es el hub energético", { x: M, y: 5.8, w: 2.95, h: 0.6, fontSize: 14, color: C.muted });
   texto(s, "NOVIEMBRE", { x: 4.75, y: 5.45, w: 2.95, h: 0.35, fontSize: 15, bold: true, color: C.pink, charSpacing: 3 });
@@ -481,7 +488,7 @@ async function icono(Comp, color = "#FFFFFF", size = 512) {
   s = nueva("bg-a.jpg", "Ana Bello");
   etiqueta(s, "Y lo simple también funciona");
   titulo(s, "No necesitas una producción de cine");
-  s.addImage({ path: img("cuenta-ana.jpg"), x: M, y: 2.1, w: 3.6, h: 3.9, sizing: { type: "cover", w: 3.6, h: 3.9 } });
+  s.addImage({ path: img("cuenta-ana.jpg"), x: M, y: 2.1, w: 3.6, h: 3.6 * 1303 / 1434 });
   [["30", "seguidores"], ["4 mil", "visualizaciones en 30 días"]].forEach(([n, t], i) => {
     tarjeta(s, 4.6, 2.1 + i * 2.0, 3.0, 1.85);
     texto(s, n, { x: 4.95, y: 2.3 + i * 2.0, w: 2.5, h: 0.9, fontFace: TIT, bold: true, fontSize: 48, color: C.pink });
@@ -554,6 +561,8 @@ async function icono(Comp, color = "#FFFFFF", size = 512) {
   // 32 · Cierre
   s = nueva("foto-p23.jpg", "Cierre");
   s.addImage({ path: img("logo-blanco.png"), x: 7.15, y: 0.9, w: 2.0, h: 0.96 });
+  s.addShape(pres.shapes.LINE, { x: 9.45, y: 0.98, w: 0, h: 0.8, line: { color: C.white, transparency: 60, width: 1 } });
+  logoFarro(s, 9.7, 0.83, 1.65);
   texto(s, "Gracias, Farro.", { x: 7.15, y: 2.15, w: 5.6, h: 1.1, fontFace: TIT, bold: true, fontSize: 52 });
   texto(s, "Vamos por un 2027 con estrategia.", { x: 7.15, y: 3.2, w: 5.8, h: 0.75, fontFace: TIT, bold: true, fontSize: 22, color: C.pink });
   texto(s, "Formación · Asesoría · Mentoría para asesores y oficinas inmobiliarias.", { x: 7.15, y: 4.15, w: 5.4, h: 0.8, fontSize: 17, color: C.muted });
