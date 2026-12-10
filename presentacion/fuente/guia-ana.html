@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tu 2027 con estrategia · Guía de planificación · Ana Bello · Real ADS</title>
+<style>
+@font-face{font-family:Inter;src:url(file:///home/user/workshop-landing/publicidad/fuentes/inter.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Montserrat;src:url(file:///home/user/workshop-landing/publicidad/fuentes/montserrat.woff2) format("woff2");font-weight:100 900}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:#0f1f57;font-size:10.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pag{width:210mm;height:297mm;padding:18mm 18mm 16mm;position:relative;page-break-after:always;overflow:hidden;display:flex;flex-direction:column}
+.pag:last-child{page-break-after:auto}
+.pie{position:absolute;left:18mm;right:18mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8pt;color:#6b7394}
+.tag{font-weight:700;font-size:8.5pt;letter-spacing:2.5px;text-transform:uppercase;color:#d10439}
+h1{font-family:Montserrat;font-weight:800;font-size:26pt;line-height:1.1;letter-spacing:-.5px;margin:4px 0 6px}
+h2{font-family:Montserrat;font-weight:800;font-size:13pt;margin:16px 0 6px}
+h3{font-family:Montserrat;font-weight:800;font-size:11pt;margin:10px 0 4px}
+p.intro{color:#3d4670;font-size:11pt;margin-bottom:6px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#d10439;color:#fff;font-family:Montserrat;font-weight:800;font-size:13pt;margin-right:8px;vertical-align:middle}
+.linea{border-bottom:1.2px solid #c9cfe3;height:24px}
+.caja{border:1.2px solid #dfe3f0;border-radius:12px;padding:10px 12px;margin:6px 0;background:#fff}
+.caja.suave{background:#f4f6fc;border-color:#e6eaf5}
+.caja.roja{background:#fff1f4;border-color:#ffc9d6}
+.campo{display:flex;flex-direction:column;gap:2px;margin:7px 0}
+.campo label{font-weight:600;font-size:9.5pt}
+.campo small{color:#6b7394;font-size:8.5pt}
+.rejilla2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rejilla3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.check{display:flex;gap:9px;align-items:flex-start;margin:6px 0}
+.check i{flex:none;width:14px;height:14px;border:1.6px solid #0f1f57;border-radius:4px;margin-top:2px}
+table{width:100%;border-collapse:collapse;margin:6px 0}
+th{background:#0f1f57;color:#fff;font-weight:700;font-size:9pt;text-align:left;padding:7px 8px}
+td{border:1px solid #dfe3f0;padding:7px 8px;vertical-align:top;font-size:9.5pt;height:30px}
+td.et{font-weight:600;width:38%;background:#f8f9fd}
+.ejemplo{font-size:9pt;color:#6b7394;font-style:italic}
+.formula{display:flex;align-items:center;gap:8px;margin:8px 0;font-family:Montserrat;font-weight:800}
+.formula span{background:#d10439;color:#fff;border-radius:8px;padding:6px 12px;font-size:10pt;letter-spacing:1px}
+.formula b{color:#0f1f57;font-size:13pt}
+.escalera{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0}
+.escalon{border-radius:12px;padding:10px;background:#f4f6fc;border:1.2px solid #e6eaf5;text-align:center}
+.escalon b{display:block;font-family:Montserrat;font-size:9pt;letter-spacing:1px;text-transform:uppercase;color:#d10439}
+.escalon .hueco{margin:10px auto 4px;width:70%;border-bottom:1.5px solid #0f1f57;height:26px}
+.escalon small{font-size:8pt;color:#6b7394}
+.escalon.fin{background:#0f1f57;color:#fff;border-color:#0f1f57}.escalon.fin .hueco{border-color:#fff}.escalon.fin small{color:#c9cfe3}.escalon.fin b{color:#ff8fab}
+.prompt{background:#0f1f57;color:#fff;border-radius:12px;padding:11px 13px;margin:7px 0;font-size:9.5pt;line-height:1.45}
+.prompt b{display:block;color:#ff8fab;font-size:8.5pt;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.cita{font-family:Montserrat;font-weight:800;font-size:12pt;color:#d10439;margin:10px 0}
+/* Portada */
+.portada{background:radial-gradient(500px 380px at 0% 0%,rgba(239,6,67,.35),transparent 65%),linear-gradient(165deg,#0a1540,#0f1f57 60%,#0a1540);color:#fff;padding:22mm 20mm}
+.portada .logo{height:44px;width:auto;align-self:flex-start}
+.portada h1{font-size:44pt;line-height:1.02;margin-top:58mm;color:#fff}
+.portada h1 em{font-style:normal;color:#ff6b8f}
+.portada .sub{font-size:14pt;color:rgba(255,255,255,.85);margin-top:8px}
+.portada .autor{margin-top:auto;font-size:11pt;color:rgba(255,255,255,.8)}
+.portada .autor b{color:#fff;font-family:Montserrat;font-size:13pt;display:block}
+.orden{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.orden span{border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:5px 11px;font-size:9pt;font-weight:600;background:rgba(255,255,255,.08)}
+.orden span.u{background:#d10439;border-color:#d10439}
+.qr{width:34mm;height:34mm;border-radius:10px;background:#fff;padding:2mm}
+</style>
+</head>
+<body>
+
+<!-- 0 · PORTADA -->
+<section class="pag portada">
+  <img class="logo" src="file:///home/user/workshop-landing/public/brand/logo-blanco.png" alt="Real ADS">
+  <h1>Tu 2027<br><em>con estrategia</em></h1>
+  <p class="sub">Guía de planificación para asesores inmobiliarios.<br>Antes de pautar, ordénate.</p>
+  <div class="orden"><span>1 Objetivo</span><span>2 Público</span><span>3 Identidad</span><span>4 Planificación</span><span>5 Organización</span><span>6 Contenido</span><span class="u">7 Publicidad, al final</span></div>
+  <div class="autor"><b>Ana Bello</b>Socia de Real ADS · Especialista en marca personal y planificación<br>Farro Experience 2026</div>
+</section>
+
+<!-- CÓMO USARLA -->
+<section class="pag">
+  <div class="tag">Antes de empezar</div>
+  <h1>Cómo usar esta guía</h1>
+  <p class="intro">Esta guía sigue el mismo orden de la charla. Llénala <b>en orden</b>: cada paso prepara el siguiente. <b>No saltes a la publicidad.</b></p>
+  <div class="caja suave">
+    <div class="check"><i></i><div><b>Tómate una hora</b> esta semana, sin el teléfono sonando. Responde con honestidad.</div></div>
+    <div class="check"><i></i><div><b>Empieza por los pasos 1 y 2</b>: son la base de todo lo demás.</div></div>
+    <div class="check"><i></i><div><b>Escribe</b>: imprímela, o descárgala y escribe encima con tu app de notas o de PDF.</div></div>
+    <div class="check"><i></i><div><b>Vuelve a ella cada domingo</b> (20 minutos) para revisar tu número de la semana.</div></div>
+  </div>
+  <h2>Lo que vas a construir</h2>
+  <table>
+    <tr><th>Paso</th><th>Qué sale de aquí</th></tr>
+    <tr><td class="et">1 · Conócete</td><td>Tu balance de 2026 y tu meta 2027 con resultado, número y fecha.</td></tr>
+    <tr><td class="et">2 · Tu cliente ideal</td><td>A quién le hablas, qué busca y qué lo frena.</td></tr>
+    <tr><td class="et">3 · Tu identidad</td><td>Tu frase de posicionamiento, tus formatos y tu lenguaje.</td></tr>
+    <tr><td class="et">4 · Planificación</td><td>La escalera invertida, tus pilares y tu rutina del domingo.</td></tr>
+    <tr><td class="et">5 · Organiza tus cuentas</td><td>Un perfil donde es fácil encontrarte y escribirte.</td></tr>
+    <tr><td class="et">6 · La IA como socia</td><td>Prompts listos para Claude, Gemini y Notion.</td></tr>
+    <tr><td class="et">7 · Crea contenido</td><td>Tu banco de ideas para no empezar de cero.</td></tr>
+    <tr><td class="et">8 · ¿Listo/a para pautar?</td><td>El checklist antes de invertir un dólar.</td></tr>
+    <tr><td class="et">9 · Plan de 90 días</td><td>Tus tres primeros pasos, empezando esta semana.</td></tr>
+  </table>
+  <p class="cita">“Un año sin plan no es un año libre: es un año que decide por ti.”</p>
+  <div class="pie"><span>Tu 2027 con estrategia · Real ADS</span><span>2</span></div>
+</section>
+
+<!-- 1 · CONÓCETE -->
+<section class="pag">
+  <div class="tag">Paso 1</div>
+  <h1><span class="num">1</span>Conócete</h1>
+  <p class="intro">El primer paso no es crear contenido. Es conocerte.</p>
+  <h2>Tu balance de 2026</h2>
+  <div class="campo"><label>¿Qué me dio resultados este año?</label><small>Eso lo escalas.</small><div class="linea"></div><div class="linea"></div></div>
+  <div class="campo"><label>¿Qué me quitó tiempo y no me dio nada?</label><small>Eso lo sueltas.</small><div class="linea"></div><div class="linea"></div></div>
+  <div class="campo"><label>¿Qué evité hacer, aunque sabía que debía?</label><small>Eso es lo que te está frenando. Casi siempre ahí está la respuesta que no querías ver.</small><div class="linea"></div><div class="linea"></div></div>
+  <h2>De deseo a meta</h2>
+  <p>Un deseo no se puede planificar. Una meta tiene tres partes:</p>
+  <div class="formula"><span>RESULTADO</span><b>+</b><span>NÚMERO</span><b>+</b><span>FECHA</span><b>= una meta</b></div>
+  <div class="rejilla2">
+    <div class="caja suave"><b>Deseo</b><br>“Quiero vender más.”<br><span class="ejemplo">No se puede planificar.</span></div>
+    <div class="caja roja"><b>Meta</b><br>“Quiero cerrar 8 operaciones antes del 31 de diciembre de 2027.”<br><span class="ejemplo">Eso sí se planifica.</span></div>
+  </div>
+  <h2>Mi meta 2027</h2>
+  <div class="rejilla3">
+    <div class="campo"><label>Resultado</label><div class="linea"></div></div>
+    <div class="campo"><label>Número</label><div class="linea"></div></div>
+    <div class="campo"><label>Fecha</label><div class="linea"></div></div>
+  </div>
+  <div class="campo"><label>Escrita completa</label><div class="linea"></div></div>
+  <div class="pie"><span>Tu 2027 con estrategia · Real ADS</span><span>3</span></div>
+</section>
+
+<!-- 2 · BUYER PERSONA -->
+<section class="pag">
+  <div class="tag">Paso 2</div>
+  <h1><span class="num">2</span>Tu cliente ideal</h1>
+  <p class="intro">Si le hablas a todo el mundo, no le hablas a nadie. Piensa en <b>una</b> persona real que te compró o que quieres que te compre.</p>
+  <table>
+    <tr><th style="width:42%">Pregunta</th><th>Tu respuesta</th></tr>
+    <tr><td class="et">¿Quién es? Edad, ciudad, familia</td><td></td></tr>
+    <tr><td class="et">¿A qué se dedica?</td><td></td></tr>
+    <tr><td class="et">¿Qué busca? Vivir, invertir, rentar, emigrar, crecer</td><td></td></tr>
+    <tr><td class="et">¿Qué le frena o le da miedo?</td><td></td></tr>
+    <tr><td class="et">¿Dónde consume contenido? Instagram, TikTok, YouTube, WhatsApp…</td><td></td></tr>
+    <tr><td class="et">¿Qué pregunta siempre antes de contactarte?</td><td></td></tr>
+    <tr><td class="et">¿Qué tendría que ver de ti para confiar y escribirte?</td><td></td></tr>
+  </table>
+  <div class="caja suave" style="margin-top:12px"><b>Ponle nombre.</b> “María, 34 años, Lechería, dos hijos, quiere salir del alquiler.” Cuando grabes, háblale a ella.</div>
+  <div class="campo"><label>Mi cliente ideal en una línea</label><div class="linea"></div><div class="linea"></div></div>
+  <div class="pie"><span>Tu 2027 con estrategia · Real ADS</span><span>4</span></div>
+</section>
+
+<!-- 3 · IDENTIDAD -->
+<section class="pag">
+  <div class="tag">Paso 3</div>
+  <h1><span class="num">3</span>Tu identidad</h1>
+  <p class="intro">Si no puedes decir quién eres en una frase, tu cliente tampoco te va a entender.</p>
+  <h2>¿Qué tipo de asesor/a soy?</h2>
+  <div class="rejilla3">
+    <div class="check"><i></i>Inversión</div><div class="check"><i></i>Lujo</div><div class="check"><i></i>Familiar</div>
+    <div class="check"><i></i>Proyectos / preventa</div><div class="check"><i></i>Comercial</div><div class="check"><i></i>Otro: ________</div>
+  </div>
+  <div class="campo"><label>¿Qué me diferencia del que está al lado?</label><div class="linea"></div></div>
+  <h2>Tu frase de posicionamiento</h2>
+  <div class="caja roja"><b style="font-family:Montserrat;font-size:12pt">“Soy asesor/a de ______________, para personas que quieren ______________.”</b><br><span class="ejemplo">Ejemplo: “Soy asesora de proyectos en preventa, para familias jóvenes que quieren su primer apartamento.”</span></div>
+  <div class="campo"><label>Mi frase</label><div class="linea"></div><div class="linea"></div><small>Esta frase va en tu perfil y es la base de todo lo que publiques.</small></div>
+  <h2>Tres formatos que me identifican</h2>
+  <div class="rejilla3">
+    <div class="check"><i></i>Hablar a cámara</div><div class="check"><i></i>Recorridos</div><div class="check"><i></i>Entrevistas</div>
+    <div class="check"><i></i>Brolls de 7 segundos</div><div class="check"><i></i>Carruseles</div><div class="check"><i></i>Explicaciones con datos</div>
+  </div>
+  <h2>Mi lenguaje</h2>
+  <div class="rejilla2">
+    <div class="caja suave"><b>3 palabras que SÍ uso</b><div class="linea"></div><div class="linea"></div><div class="linea"></div></div>
+    <div class="caja suave"><b>3 palabras que NO uso</b><div class="linea"></div><div class="linea"></div><div class="linea"></div></div>
+  </div>
+  <div class="pie"><span>Tu 2027 con estrategia · Real ADS</span><span>5</span></div>
+</section>
+
+<!-- 4 · PLANIFICACIÓN (1/2) -->
+<section class="pag">
+  <div class="tag">Paso 4 · Parte 1</div>
+  <h1><span class="num">4</span>Planifica hacia atrás</h1>
+  <p class="intro">La mayoría planifica hacia adelante: “voy a publicar mucho y a ver qué pasa”. Los que logran sus metas parten del resultado y se devuelven.</p>
+  <h2>Tu escalera invertida</h2>
+  <div class="escalera">
+    <div class="escalon"><b>Meta</b><div class="hueco"></div><small>cierres en el año</small></div>
+    <div class="escalon"><b>Visitas</b><div class="hueco"></div><small>si cierro 1 de cada ___</small></div>
+    <div class="escalon"><b>Conversaciones</b><div class="hueco"></div><small>si 1 de cada ___ termina en visita</small></div>
+    <div class="escalon"><b>Al mes</b><div class="hueco"></div><small>conversaciones ÷ 12</small></div>
+    <div class="escalon fin"><b>Por semana</b><div class="hueco"></div><small>tu número del domingo</small></div>
+  </div>
+  <p class="ejemplo">Ejemplo: 8 cierres → si cierro 1 de cada 5 visitas, necesito 40 visitas → si 1 de cada 4 conversaciones termina en visita, necesito 160 conversaciones → unas 13 al mes → unas 3 por semana.</p>
+  <div class="caja suave" style="margin-top:10px">Ya no es “quiero 8 cierres”. Es <b>“esta semana necesito 3 conversaciones”</b>. Eso sí se puede hacer un lunes.</div>
+  <h2>Del año al trimestre: máximo tres prioridades</h2>
+  <table>
+    <tr><th>Trimestre</th><th>Prioridad 1</th><th>Prioridad 2</th><th>Prioridad 3</th></tr>
+    <tr><td class="et" style="width:16%">Ene – Mar</td><td></td><td></td><td></td></tr>
+    <tr><td class="et">Abr – Jun</td><td></td><td></td><td></td></tr>
+    <tr><td class="et">Jul – Sep</td><td></td><td></td><td></td></tr>
+    <tr><td class="et">Oct – Dic</td><td></td><td></td><td></td></tr>
+  </table>
+  <p class="ejemplo">Si todo es prioridad, nada lo es.</p>
+  <div class="pie"><span>Tu 2027 con estrategia · Real ADS</span><span>6</span></div>
+</section>
+
+<!-- 4 · PLANIFICACIÓN (2/2) -->
+<section class="pag">
+  <div class="tag">Paso 4 · Parte 2</div>
+  <h1>Del mes a la semana</h1>
+  <h2>Tus 3 pilares de contenido</h2>
+  <div class="rejilla3">
+    <div class="caja suave"><b>Enseñar</b><br><span class="ejemplo">Ej.: cómo comprar sin errores</span><div class="linea"></div><div class="linea"></div></div>
+    <div class="caja suave"><b>Tu día a día</b><br><span class="ejemplo">Ej.: recorridos, visitas, bastidores</span><div class="linea"></div><div class="linea"></div></div>
+    <div class="caja suave"><b>Resultados</b><br><span class="ejemplo">Ej.: cierres, testimonios, casos</span><div class="linea"></div><div class="linea"></div></div>
+  </div>
+  <h2>Recorridos programados (se graban en bloque)</h2>
+  <table>
+    <tr><th>Propiedad / proyecto / zona</th><th style="width:22%">Fecha de grabación</th><th style="width:26%">Qué voy a mostrar</th></tr>
+    <tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr>
+  </table>
+  <h2>Calendario del mes</h2>
+  <table>
+    <tr><th style="width:16%">Semana</th><th>Enseñar</th><th>Día a día</th><th>Resultados</th></tr>
+    <tr><td class="et">1</td><td></td><td></td><td></td></tr><tr><td class="et">2</td><td></td><td></td><td></td></tr>
+    <tr><td class="et">3</td><td></td><td></td><td></td></tr><tr><td class="et">4</td><td></td><td></td><td></td></tr>
+  </table>
+  <h2>La rutina del domingo · 20 minutos</h2>
+  <div class="caja roja">
+    <div class="check"><i></i><div><b>¿Qué voy a grabar</b> esta semana?</div></div>
+    <div class="check"><i></i><div><b>¿A quién le doy seguimiento?</b></div></div>
+    <div class="check"><i></i><div><b>Mi número:</b> ¿cuántas conversaciones tuve esta semana? ______ (meta: ______)</div></div>
+  </div>
+  <p class="cita">Lo que se mide, se mejora.</p>
+  <div class="pie"><span>Tu 2027 con estrategia · Real ADS</span><span>7</span></div>
+</section>
+
+<!-- 5 · ORGANIZA TUS CUENTAS -->
+<section class="pag">
+  <div class="tag">Paso 5</div>
+  <h1><span class="num">5</span>Organiza tus cuentas</h1>
+  <p class="intro">Imagínate que alguien se interesa en tu propiedad, entra a tu perfil… y no sabe cómo contactarte. Le escribes tarde. Lo perdiste. <b>Hazle fácil encontrarte.</b></p>
+  <h2>Tu perfil</h2>
+  <div class="check"><i></i><div><b>Bio clara:</b> tu frase de posicionamiento (paso 3).</div></div>
+  <div class="check"><i></i><div><b>Foto profesional</b>, donde se te vea la cara.</div></div>
+  <div class="check"><i></i><div><b>Enlace directo a WhatsApp</b> (una sola ruta de contacto, clara y fácil).</div></div>
+  <div class="check"><i></i><div><b>Ubicación visible:</b> dónde estás y dónde operas.</div></div>
+  <div class="check"><i></i><div><b>Destacados ordenados:</b> Propiedades · Testimonios · Sobre mí · Zonas.</div></div>
+  <h2>Respuestas rápidas para las 5 preguntas que más te hacen</h2>
+  <table>
+    <tr><th style="width:40%">Pregunta frecuente</th><th>Mi respuesta guardada</th></tr>
+    <tr><td>¿Precio?</td><td></td></tr><tr><td>¿Dónde queda?</td><td></td></tr><tr><td>¿Aceptan financiamiento?</td><td></td></tr>
+    <tr><td></td><td></td></tr><tr><td></td><td></td></tr>
+  </table>
+  <h2>Tu ruta de contacto</h2>
+  <div class="caja suave">Publicación → <b>WhatsApp</b> → <b>cita</b>. Escríbela como es hoy y como quieres que sea:<div class="linea"></div><div class="linea"></div></div>
+  <div class="pie"><span>Tu 2027 con estrategia · Real ADS</span><span>8</span></div>
+</section>
+
+<!-- 6 · IA COMO SOCIA (1/2) -->
+<section class="pag">
+  <div class="tag">Paso 6 · Parte 1</div>
+  <h1><span class="num">6</span>La IA como socia</h1>
+  <p class="intro"><b>La IA no sabe lo que tú no sabes.</b> Si hiciste los pasos 1 a 3, te dará respuestas útiles; si no, genéricas. Copia estos prompts y cambia lo que está entre corchetes.</p>
+  <div class="rejilla3" style="margin:8px 0 4px">
+    <div class="caja suave"><b>Notion</b> · tu tablero<br><span class="ejemplo">Arriba tu meta del año. Abajo tres columnas: Ideas · Grabado · Publicado.</span></div>
+    <div class="caja suave"><b>Claude</b> · tu estratega<br><span class="ejemplo">Ordena ideas, arma planes, calcula y escribe guiones.</span></div>
+    <div class="caja suave"><b>Gemini</b> · tu investigador<br><span class="ejemplo">Qué busca tu público y qué se habla en el mercado.</span></div>
+  </div>
+  <div class="prompt"><b>1 · Plan y calendario (Claude)</b>“Soy asesor/a inmobiliario/a en [ciudad], me especializo en [tipo]. Mi cliente ideal es [buyer persona]. Mi meta es [meta con número y fecha]. Calcula cuántas conversaciones necesito al mes y arma un calendario de contenido de 4 semanas con 3 pilares, mezclando recorridos y contenido de autoridad.”</div>
+  <div class="prompt"><b>2 · Tu cliente ideal (Claude o Gemini)</b>“Ayúdame a describir a mi cliente ideal: [lo que sabes de él]. Dime qué le preocupa al comprar en [ciudad], qué preguntas hace antes de contactar a un asesor y qué contenido consume.”</div>
+  <div class="prompt"><b>3 · Ideas de contenido (Claude)</b>“Dame 15 ideas de reels para [cliente ideal], 5 por cada pilar: enseñar, mi día a día y resultados. Que respondan dudas reales y suenen como yo: [tus 3 palabras que sí usas].”</div>
+  <div class="pie"><span>Tu 2027 con estrategia · Real ADS</span><span>9</span></div>
+</section>
+
+<!-- 6 · IA COMO SOCIA (2/2) -->
+<section class="pag">
+  <div class="tag">Paso 6 · Parte 2</div>
+  <h1>Más prompts listos</h1>
+  <div class="prompt"><b>4 · Guion de video (Claude)</b>“Escríbeme un guion de 30 segundos para un reel sobre [tema]. Empieza con una frase que detenga el scroll, explica una idea útil para [cliente ideal] y cierra invitando a escribirme por WhatsApp. Habla en tono [cercano / experto].”</div>
+  <div class="prompt"><b>5 · Respuestas rápidas (Claude)</b>“Estas son las 5 preguntas que más me hacen por WhatsApp: [lista]. Escríbeme una respuesta corta y amable para cada una, que termine con una pregunta para seguir la conversación.”</div>
+  <div class="prompt"><b>6 · Investigación de mercado (Gemini)</b>“¿Qué temas sobre vivienda e inversión inmobiliaria se están hablando ahora en [ciudad o país]? Dame 5 tendencias y, para cada una, una idea de contenido que un asesor pueda explicar con su criterio.”</div>
+  <div class="prompt"><b>7 · Tablero en Notion</b>“Crea una plantilla de tablero para mi contenido: arriba mi meta del año [meta], abajo tres columnas (Ideas, Grabado, Publicado) y en cada tarjeta: pilar, formato, fecha y resultado.”</div>
+  <p class="cita">La IA no reemplaza tu criterio. Lo multiplica.</p>
+  <div class="pie"><span>Tu 2027 con estrategia · Real ADS</span><span>10</span></div>
+</section>
+
+<!-- 7 · CREA CONTENIDO -->
+<section class="pag">
+  <div class="tag">Paso 7</div>
+  <h1><span class="num">7</span>Crea contenido</h1>
+  <p class="intro">Cuando ya sabes quién eres, a quién le hablas y dónde te van a encontrar, crear deja de ser difícil. <b>No necesitas una producción de cine. Necesitas saber qué quieres decir.</b></p>
+  <h2>Tu banco de ideas</h2>
+  <table>
+    <tr><th style="width:26%">Formato</th><th style="width:34%">Cómo hacerlo</th><th>Mis ideas</th></tr>
+    <tr><td class="et">Brolls de 7 segundos</td><td>Tú haciendo tu trabajo: llegar a una visita, revisar planos, entregar llaves.</td><td></td></tr>
+    <tr><td class="et">Entrevista</td><td>Un experto o cliente explica un tema que el mercado necesita entender.</td><td></td></tr>
+    <tr><td class="et">Recorridos</td><td>La propiedad, el proyecto o la zona, con tu criterio: para quién es y por qué.</td><td></td></tr>
+    <tr><td class="et">Bastidores</td><td>Lo que nadie ve: negociar, preparar una visita, un mal día que se resolvió.</td><td></td></tr>
+  </table>
+  <div class="caja suave" style="margin-top:12px"><b>Caso real:</b> una entrevista sobre un tema que pocos explicaban (el hub energético) se grabó el 4 de junio. Cinco meses después, esa asesora estaba con stand propio en la Expo Petrolera 2026. <b>No siguió la tendencia: se adelantó al mercado.</b></div>
+  <div class="campo"><label>¿Qué tema domino yo que el mercado necesita entender?</label><div class="linea"></div><div class="linea"></div></div>
+  <div class="pie"><span>Tu 2027 con estrategia · Real ADS</span><span>11</span></div>
+</section>
+
+<!-- 8 · ¿LISTO PARA PAUTAR? + 9 · PLAN 90 DÍAS -->
+<section class="pag">
+  <div class="tag">Pasos 8 y 9</div>
+  <h1><span class="num">8</span>¿Estás listo/a para pautar?</h1>
+  <p class="intro">La publicidad amplifica lo que ya está bien hecho. Sin base, es <b>dinero perdido</b>. Marca antes de invertir:</p>
+  <div class="rejilla2">
+    <div><div class="check"><i></i>Tengo mi meta con número y fecha.</div><div class="check"><i></i>Sé a quién le hablo.</div><div class="check"><i></i>Tengo mi frase de posicionamiento.</div><div class="check"><i></i>Tengo mi calendario y mi número semanal.</div></div>
+    <div><div class="check"><i></i>Mi perfil y mi ruta de contacto están claros.</div><div class="check"><i></i>Tengo respuestas rápidas guardadas.</div><div class="check"><i></i>Publico con constancia hace al menos un mes.</div><div class="check"><i></i>Respondo en menos de 24 horas.</div></div>
+  </div>
+  <p class="cita">El 2027 no se gana con más publicidad. Se gana con más orden.</p>
+  <h1 style="font-size:20pt;margin-top:6px"><span class="num">9</span>Tu plan de 90 días</h1>
+  <table>
+    <tr><th style="width:20%">Cuándo</th><th>Qué haces</th><th style="width:12%">Hecho</th></tr>
+    <tr><td class="et">Esta semana</td><td>Completa los pasos 1 y 2. Escribe tu meta y tu cliente ideal.</td><td></td></tr>
+    <tr><td class="et">Este domingo</td><td>Tu primera rutina de 20 minutos: qué grabo, a quién sigo, mi número.</td><td></td></tr>
+    <tr><td class="et">Enero</td><td>Perfil ordenado, respuestas rápidas y calendario del mes con tus 3 pilares.</td><td></td></tr>
+    <tr><td class="et">Febrero</td><td>Publica con constancia, graba recorridos en bloque y mide tus conversaciones.</td><td></td></tr>
+    <tr><td class="et">Marzo</td><td>Revisa qué te generó mensajes. Ahora sí: pauta lo que ya funciona.</td><td></td></tr>
+  </table>
+  <div class="caja roja" style="display:flex;gap:14px;align-items:center;margin-top:10px">
+    <img class="qr" src="QR_WORKSHOP" alt="">
+    <div><b style="font-family:Montserrat;font-size:12pt">¿Lo hacemos de la mano?</b><br>Workshop en vivo por Zoom <b>“Cierra el año con un sistema para vender más”</b> · 15 y 16 de diciembre · 5 a 7 pm (VE).<br><span class="ejemplo">Escanea o entra a realadsmarketing.github.io/workshop-landing · Instagram: @realads.ve</span></div>
+  </div>
+  <div class="pie"><span>Tu 2027 con estrategia · Real ADS</span><span>12</span></div>
+</section>
+
+</body>
+</html>
